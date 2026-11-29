@@ -31,9 +31,37 @@ const PLACES = [
 {id:'library',photo:{"path":"https://english.shanghai.gov.cn/cmsres/dd/dd622da77a1741b9bfc7d3e2ea21556d/0b0a63b1fb37d784d37256296811004c.jpg","source":"https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/b8ee587b549e44b898e1c972264ec0d1.html","credit":"VCG · 상하이시 공식 안내"},name:'쉬자후이 도서관',en:'Zikawei Library',cn:'徐家汇书院',cat:'other',area:'쉬자후이',address:'徐汇区漕溪北路158号',lat:31.1924956,lng:121.4325166,desc:'책과 빛이 쌓이는 공간, 쉬자후이 서원',note:'현대식 徐家汇书院 / Zikawei Library를 담았습니다. 인근의 역사 도서관 徐家汇藏书楼와는 별도 시설입니다. 입장과 예약 안내는 방문 전 확인하세요.',source:'https://blog.naver.com/mzbestmenu/224160813258',verify:'https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/b8ee587b549e44b898e1c972264ec0d1.html',precision:'건물 위치'},
 {id:'harmay',photo:{"path":"https://english.shanghai.gov.cn/cmsres/c1/c14d82298af845dab8ee418857685a83/5da4d68d01ffe899b5ada7355657e44a.png","source":"https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20250605/fc354fd4cdf2483593aaf26ffbc1e680.html","credit":"쉬후이구 문화관광국"},name:'HARMAY',ko:'하메이',en:'HARMAY · Wukang / Anfu',cn:'HARMAY 話梅（武康路店）',cat:'other',area:'우캉루·안푸루',address:'徐汇区武康路55号（安福路路口）',lat:31.2152495,lng:121.4360695,desc:'화장품과 향수',source:'https://www.harmay.com/',verify:'https://localshanghai.com/where-to-buy-chinese-makeup-shanghai/',precision:'OSM 매장 위치'}
 ];
+// 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
-{date:'12/6',dow:'일',title:'도착 · 징안·자산로',memo:'장원 골목 산책 → 카페에서 쉬기 → 자산로에서 홍소육 저녁과 포토부스. 힘이 남으면 와이탄 야경까지. 프라다 카페는 주말 대기가 길 수 있어요.',stops:['zhang','spot','prada','xiao','g3']},
-{date:'12/7',dow:'월',title:'쉬자후이·우캉루',memo:'오전 쉬자후이 서원 → 점심 마오토우 → 택시로 우캉루 숍 투어 → 쓰촨 시티즌 저녁. 평일이라 우캉맨션 앞이 덜 붐벼요.',stops:['library','mao','habiter','septieme','deep','lolo','harmay','sichuan']},
-{date:'12/8',dow:'화',title:'징안·창닝·홍차오',memo:'옌핑루 자마니 → 쥐루루 레이블후드 → 우이루 콜롬비아 서클·메종 둥량 → 서쪽으로 이동해 홍차오 훠궈 저녁.',stops:['zamani','label','columbia','maison','hong']},
-{date:'12/9',dow:'수',title:'출국 · 와이탄·푸둥',memo:'록번드는 11:00 개관. 라오창팡 산책 후 루자쭈이 딤섬 먹고 푸둥공항으로. 비행기가 오전이면 록번드는 빼야 해요.',stops:['ram','lao','dim']}
+{date:'12/6',dow:'일',title:'도착 · 징안·난징동루',memo:'첫날은 가볍게. 도착 시간에 따라 앞부분을 줄이세요.',stops:[
+  {t:'13:00',label:'숙소 체크인 · 짐 풀기',tip:'공항→시내 택시 40–60분. 디디(DiDi) 미리 설치'},
+  {t:'14:30',id:'zhang',tip:'스쿠먼 골목 산책 1시간'},
+  {t:'15:30',id:'prada',tip:'주말이라 대기 가능. 줄이 길면 스팟 테이블로'},
+  {t:'16:45',id:'spot',tip:'창가 자리에서 쉬어 가기'},
+  {t:'18:30',id:'hen',tip:'난징동루 제1백화점 B관 6층. 지하철 2정거장'},
+  {t:'20:00',label:'와이탄 야경 산책',tip:'난징동루 끝까지 걸어서 10분. 조명은 보통 22시쯤 꺼져요'}]},
+{date:'12/7',dow:'월',title:'쉬자후이·우캉루',memo:'평일이라 우캉루가 덜 붐벼요. 숍들은 대개 11시 전후에 열어요.',stops:[
+  {t:'10:00',id:'library',tip:'개관 시간은 전날 한 번 확인'},
+  {t:'11:30',id:'mao',tip:'12시 전에 들어가야 대기가 짧아요'},
+  {t:'13:00',label:'택시로 우캉루 이동 (10분)'},
+  {t:'13:15',id:'habiter',tip:'복흥서로 새 매장'},
+  {t:'14:00',id:'septieme',tip:'골목 안쪽 정원'},
+  {t:'14:45',id:'deep',tip:'빈티지 식기 · 포장 요청'},
+  {t:'15:30',id:'lolo',tip:'빈티지 의류'},
+  {t:'16:30',id:'harmay',tip:'화장품·향수 쇼핑'},
+  {t:'18:30',id:'sichuan',tip:'바질 칵테일 꼭 주문'}]},
+{date:'12/8',dow:'화',title:'징안·자산로·창닝·홍차오',memo:'동쪽에서 서쪽으로 이동하는 날. 구간마다 택시 10–20분.',stops:[
+  {t:'11:00',id:'zamani',tip:'옌핑루 425호 2동 4층. 간판이 잘 안 보여요'},
+  {t:'12:00',id:'label',tip:'쥐루루 796호'},
+  {t:'13:15',id:'xiao',tip:'점심으로 홍소육'},
+  {t:'14:30',id:'g3',tip:'같은 거리의 포토부스'},
+  {t:'15:30',id:'columbia',tip:'옛 수영장과 역사 건물'},
+  {t:'16:45',id:'maison',tip:'빌라 숍 구경'},
+  {t:'18:30',id:'hong',tip:'홍차오까지 택시 25분. 매운 정도 조절 가능'}]},
+{date:'12/9',dow:'수',title:'출국 · 와이탄·홍커우·푸둥',memo:'국제선은 3시간 전 공항 도착 기준. 비행기 시간에 맞춰 뒤에서부터 줄이세요.',stops:[
+  {t:'09:30',label:'체크아웃 · 짐 맡기기',tip:'숙소에 짐 보관 후 이동'},
+  {t:'11:00',id:'ram',tip:'개관 시간에 맞춰 입장'},
+  {t:'12:30',id:'lao',tip:'택시 15분. 콘크리트 회랑 산책'},
+  {t:'14:00',id:'dim',tip:'루자쭈이 정대광장. 딤섬 점심'},
+  {t:'15:30',label:'짐 찾고 푸둥공항으로',tip:'루자쭈이→공항 택시 50분 · 자기부상열차도 가능'}]}
 ];

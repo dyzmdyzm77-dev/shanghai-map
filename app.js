@@ -56,7 +56,7 @@ const byId = id => PLACES.find(p => p.id === id);
 
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch {} }
 function filtered(){
-  if (state.day != null) return TRIP[state.day].stops.map(byId).filter(Boolean);
+  if (state.day != null) return TRIP[state.day].stops.filter(s => s.id).map(s => byId(s.id)).filter(Boolean);
   const q = state.q;
   return PLACES.filter(p =>
     (state.cat === 'all' || p.cat === state.cat) &&
@@ -174,6 +174,24 @@ function renderList(items){
   $('#listTitle').textContent = day ? `${day.date} (${day.dow}) ${day.title}` : '상하이 취향 지도';
   $('#count').textContent = `${items.length}곳`;
   $('#dayMemo').hidden = !day; $('#dayMemo').textContent = day ? day.memo : '';
+  if (day) {
+    let n = 0;
+    $('#list').innerHTML = day.stops.map(s => {
+      const p = s.id && byId(s.id);
+      if (!p) return `<li class="item free"><div class="time">${s.t}</div><div class="item-text"><h2>${esc(s.label)}</h2>${s.tip ? `<p>${esc(s.tip)}</p>` : ''}</div></li>`;
+      const c = catOf(p.cat); n++;
+      return `<li class="item ${state.selected === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
+        <div class="time">${s.t}</div>
+        <div class="item-text">
+          <div class="item-meta"><em class="step">${n}</em><b>${c.name}</b>·<span>${esc(p.area)}</span></div>
+          <h2>${esc(nameOf(p))}</h2>
+          ${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : `<p>${esc(p.desc)}</p>`}
+        </div>
+        ${thumb(p)}
+      </li>`;
+    }).join('');
+    return;
+  }
   $('#list').innerHTML = items.length ? items.map((p, i) => {
     const c = catOf(p.cat), on = saved.has(p.id);
     return `<li class="item ${state.selected === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
@@ -351,7 +369,7 @@ function highlightMarkers(){
 }
 function showMarkers(items){
   const ids = new Set(items.map(p => p.id));
-  const order = state.day != null ? TRIP[state.day].stops : null;
+  const order = state.day != null ? TRIP[state.day].stops.filter(s => s.id).map(s => s.id) : null;
   for (const [id, m] of markers) {
     const el = m.getElement();
     el.style.display = ids.has(id) || id === state.selected ? '' : 'none';
