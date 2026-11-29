@@ -84,3 +84,171 @@ const TRIP = [
   {t:'21:30',id:'hotel',label:'숙소 복귀 · 짐 찾기',tip:'신톈디에서 택시 5분. 짐 찾아 바로 푸둥공항으로(택시 50–60분, 자기부상열차는 밤에 일찍 끊겨요)'},
   {t:'22:30',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
 ];
+
+// 추가 사진 (Wikimedia Commons 자유 라이선스). 상세 화면에서 좌우로 넘겨 봄.
+const EXTRA_PHOTOS = {
+"ram": [
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/RAM_building.jpg/960px-RAM_building.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:RAM_building.jpg",
+"credit": "Rockbund Art Museum",
+"license": "CC BY 3.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Rockbund_Art_Museum%2C_Shanghai.JPG/960px-Rockbund_Art_Museum%2C_Shanghai.JPG",
+"source": "https://commons.wikimedia.org/wiki/File:Rockbund_Art_Museum,_Shanghai.JPG",
+"credit": "Jpbowen",
+"license": "CC BY-SA 4.0"
+}
+],
+"lao": [
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_26.jpg/960px-2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_26.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_1933_Old_Millfun_(Old_Slaughterhouse)_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_26.jpg",
+"credit": "Chainwit.",
+"license": "CC BY 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_13.jpg/960px-2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_13.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_1933_Old_Millfun_(Old_Slaughterhouse)_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_13.jpg",
+"credit": "Chainwit.",
+"license": "CC BY 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_06.jpg/960px-2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_06.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_1933_Old_Millfun_(Old_Slaughterhouse)_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_06.jpg",
+"credit": "Chainwit.",
+"license": "CC BY 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_15.jpg/960px-2024-Apr_Shanghai_1933_Old_Millfun_%28Old_Slaughterhouse%29_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_15.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_1933_Old_Millfun_(Old_Slaughterhouse)_1933%E8%80%81%E5%9C%BA%E5%9D%8A_-_img_15.jpg",
+"credit": "Chainwit.",
+"license": "CC BY 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/1933_Laochangfang%2C_inside_-_panoramio.jpg/960px-1933_Laochangfang%2C_inside_-_panoramio.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:1933_Laochangfang,_inside_-_panoramio.jpg",
+"credit": "u2 Il",
+"license": "CC BY-SA 3.0"
+}
+],
+"columbia": [
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Columbia_Circle_27.jpg/960px-Columbia_Circle_27.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Columbia_Circle_27.jpg",
+"credit": "WQL",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Columbia_Circle_16.jpg/960px-Columbia_Circle_16.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Columbia_Circle_16.jpg",
+"credit": "WQL",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Columbia_Circle_26.jpg/960px-Columbia_Circle_26.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Columbia_Circle_26.jpg",
+"credit": "WQL",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Columbia_Circle_28.jpg/960px-Columbia_Circle_28.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Columbia_Circle_28.jpg",
+"credit": "WQL",
+"license": "CC BY-SA 4.0"
+}
+],
+"zhang": [
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266880%29.jpg/960px-Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266880%29.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Zhang_Yuan,_Shanghai,_China_2024_(54281266880).jpg",
+"credit": "Juan Antonio Segal",
+"license": "CC BY 2.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266535%29.jpg/960px-Zhang_Yuan%2C_Shanghai%2C_China_2024_%2854281266535%29.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Zhang_Yuan,_Shanghai,_China_2024_(54281266535).jpg",
+"credit": "Juan Antonio Segal",
+"license": "CC BY 2.0"
+}
+],
+"yuyuan": [
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Shanghai_-_Yu_Garden_-_0035.jpg/960px-Shanghai_-_Yu_Garden_-_0035.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg",
+"credit": "Stefan Fussan",
+"license": "CC BY-SA 3.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/2024-Apr_Shanghai_Yu_Yuan_Garden_%E8%B1%AB%E5%9B%AD_-_img_20.jpg/960px-2024-Apr_Shanghai_Yu_Yuan_Garden_%E8%B1%AB%E5%9B%AD_-_img_20.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_Yu_Yuan_Garden_%E8%B1%AB%E5%9B%AD_-_img_20.jpg",
+"credit": "Chainwit.",
+"license": "CC BY 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Yu_Garden_Shanghai_November_2017_003.jpg/960px-Yu_Garden_Shanghai_November_2017_003.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Yu_Garden_Shanghai_November_2017_003.jpg",
+"credit": "King of Hearts",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Yu_Garden_Shanghai_November_2017_002.jpg/960px-Yu_Garden_Shanghai_November_2017_002.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Yu_Garden_Shanghai_November_2017_002.jpg",
+"credit": "King of Hearts",
+"license": "CC BY-SA 4.0"
+}
+],
+"xintiandi": [
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg/960px-Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg",
+"credit": "Leynadmar",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Xintiandi_Style_I%2C_Shanghai%2C_China_-_54272980778.jpg/960px-Xintiandi_Style_I%2C_Shanghai%2C_China_-_54272980778.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Xintiandi_Style_I,_Shanghai,_China_-_54272980778.jpg",
+"credit": "Juan Antonio Segal",
+"license": "CC BY 2.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Xintiandi_Style_I_%2820250610164106%29.jpg/960px-Xintiandi_Style_I_%2820250610164106%29.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Xintiandi_Style_I_(20250610164106).jpg",
+"credit": "N509FZ",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Xintiandi_gem.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:Xintiandi_gem.jpg",
+"credit": "JakeLM",
+"license": "CC BY 2.5"
+}
+],
+"library": [
+{
+"path": "https://upload.wikimedia.org/wikipedia/commons/7/7a/%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2.jpg",
+"credit": "Wikimedia Commons",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_08.jpg/960px-%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_08.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_08.jpg",
+"credit": "Nanhuajiaren",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_10.jpg/960px-%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_10.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_10.jpg",
+"credit": "Nanhuajiaren",
+"license": "CC BY-SA 4.0"
+},
+{
+"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_06.jpg/960px-%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_06.jpg",
+"source": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2_06.jpg",
+"credit": "Nanhuajiaren",
+"license": "CC BY-SA 4.0"
+}
+]
+};

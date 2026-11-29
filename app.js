@@ -32,6 +32,8 @@ const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const catOf = id => CATEGORIES.find(c => c.id === id);
 const catIcon = c => svg(ICONS[c.icon]);
 const nameOf = p => p.ko || p.name;
+const photosOf = p => [p.photo, ...((typeof EXTRA_PHOTOS !== 'undefined' && EXTRA_PHOTOS[p.id]) || [])].filter(x => x && x.path);
+const licText = l => !l ? '' : /^(CC|Public|GFDL)/i.test(l) ? l : 'CC ' + l.replace('/', ' ').toUpperCase();
 const subOf = p => p.ko ? p.name : p.en;
 
 // Amap coordinates are GCJ-02; convert to WGS84 so they line up with OSM tiles.
@@ -150,8 +152,9 @@ $('#chips').addEventListener('change', e => { if (e.target.id === 'area') { stat
 /* ───────────── List ───────────── */
 function thumb(p){
   const c = catOf(p.cat);
-  return p.photo?.path
-    ? `<img class="thumb" src="${esc(p.photo.path)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="--c:${c.color}" onerror="this.outerHTML='<div class=&quot;thumb&quot; style=&quot;--c:${c.color}&quot;>${catIcon(c).replace(/"/g,'&quot;')}</div>'">`
+  const first = photosOf(p)[0];
+  return first
+    ? `<img class="thumb" src="${esc(first.path)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="--c:${c.color}" onerror="this.outerHTML='<div class=&quot;thumb&quot; style=&quot;--c:${c.color}&quot;>${catIcon(c).replace(/"/g,'&quot;')}</div>'">`
     : `<div class="thumb" style="--c:${c.color}">${catIcon(c)}</div>`;
 }
 function renderList(items){
@@ -201,9 +204,18 @@ $('#list').addEventListener('click', e => {
 /* ───────────── Detail ───────────── */
 function amapUrl(p){ return p.amap || `https://uri.amap.com/search?keyword=${encodeURIComponent(p.cn + ' ' + p.address.replace(/（.*?）/g, ''))}&city=上海&view=map&src=shanghaiwalkbook`; }
 function routeUrl(p){ return `https://www.google.com/maps/dir/?api=1&destination=${p.lat ? `${p.lat},${p.lng}` : encodeURIComponent(p.cn + ' ' + p.address)}`; }
+function gallery(p){
+  const list = photosOf(p);
+  if (!list.length) return '';
+  const fig = (x, i) => {
+    const src = x.source || (x.file ? 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(x.file) : '');
+    const cap = (src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(x.credit || '사진 출처')}</a>` : esc(x.credit || '')) + (x.license ? ` · ${esc(licText(x.license))}` : '');
+    return `<figure><img src="${esc(x.path)}" alt="${esc(nameOf(p))} 사진 ${i + 1}" loading="${i ? 'lazy' : 'eager'}" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${cap}</figcaption></figure>`;
+  };
+  return `<div class="gallery ${list.length > 1 ? 'multi' : ''}">${list.map(fig).join('')}</div>${list.length > 1 ? `<div class="gallery-count">사진 ${list.length}장 · 옆으로 넘겨 보세요</div>` : ''}`;
+}
 function renderDetail(p){
-  const c = catOf(p.cat), on = saved.has(p.id), ph = p.photo;
-  const src = ph && (ph.source || (ph.file ? 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ph.file) : ''));
+  const c = catOf(p.cat), on = saved.has(p.id);
   $('#detailView').innerHTML = `
     <div class="detail-top">
       <button class="icon-btn" type="button" data-act="back" aria-label="목록으로">${svg(UI.back)}</button>
@@ -222,8 +234,7 @@ function renderDetail(p){
       <button class="action ${on ? 'on' : ''}" type="button" data-act="save"><i>${svg(on ? UI.heart.replace('<path', '<path fill="currentColor"') : UI.heart)}</i>${on ? '저장됨' : '저장'}</button>
       <button class="action" type="button" data-act="copy"><i>${svg(UI.copy)}</i>주소 복사</button>
     </div>
-    ${ph?.path ? `<figure class="photo"><img src="${esc(ph.path)}" alt="${esc(nameOf(p))}" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
-      <figcaption>${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(ph.credit || '사진 출처')}</a>` : esc(ph.credit || '')}${ph.license ? ` · CC ${esc(ph.license.replace('/', ' ').toUpperCase())}` : ''}</figcaption></figure>` : ''}
+    ${gallery(p)}
     ${p.status ? `<div class="warn">${esc(p.status)}</div>` : ''}
     <p class="desc">${esc(p.desc)}</p>
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
