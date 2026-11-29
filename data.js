@@ -29,7 +29,9 @@ const PLACES = [
 {id:'xiao',photo:{"path":"https://blogthumb.pstatic.net/MjAyNjA2MDZfODUg/MDAxNzgwNzUxNzA1NjE3.BvFgqtTm6h8DVZ1gfCM3PYlChFI6-Z5nTbv7oDAT2i8g.9h_2hNr97fITZz_1o3grMH_LwxljDl4w10MKoRDhccsg.PNG/%BB%F3%C7%CF%C0%CC_%C7%F6%C1%F6%C0%CE_%B8%C0%C1%FD_%C3%DF%C3%B5_%C8%AB%BC%D2%C0%B0_%B8%C0%C1%FD_%BB%FE%BF%C0%C7%CE%C6%C7%B5%F0%BF%A3.png?type=w2","source":"https://m.blog.naver.com/ssdfgy/224308119769","credit":"네이버 블로그 · ssdfgy"},name:'샤오핑팡디엔',en:'Xiaoping Restaurant · Jiashan Road',cn:'晓平饭店（嘉善路店）',cat:'food',area:'자산로·헝푸',address:'徐汇区嘉善路202号（近永嘉路）',lat:31.211256,lng:121.4548211,desc:'홍소육 · 자산로점',note:'보내주신 블로그가 방문한 자산로점을 담았습니다. 고덕지도에서 중국어 이름 晓平饭店（嘉善路店）로 검색할 수 있습니다.',source:'https://blog.naver.com/ssdfgy/224308119769',amap:'https://www.amap.com/place/B00155LWOY',verify:'https://www.amap.com/place/B00155LWOY',precision:'OSM 매장 위치'},
 {id:'g3',photo:{"path":"https://blogthumb.pstatic.net/MjAyNjExMTZfMSAg/MDAxNzk0NzYxMTU1NzU1.x8BOFAVsMnUvFPu-UKEzZUrw8ngqcZ4YJmp47_FTDiAg.tt8L9BmGL2-nvaiJuPUzVVuSG_Kc8yWeKwLT9PFx-68g.PNG/00_%B4%EB%C7%A5%BD%E6%B3%D7%C0%CF_C-18.png?type=w2","source":"https://m.blog.naver.com/yyybinu/224478449601","credit":"네이버 블로그 · yyybinu"},name:'G3 STUDIO',ko:'지쓰리 스튜디오',en:'G3 STUDIO · Jiashan Road',cn:'G3-STUDIO',cat:'other',area:'자산로·헝푸',address:'徐汇区嘉善路142号',lat:31.2107575221,lng:121.4590126276,gcj:true,desc:'포토부스 · 자산로로 옮긴 새 주소',note:'보내주신 2026년 11월 16일 후기는 자산로 142호로 이전했다고 안내합니다. 옌핑루의 과거 매장과 구분했습니다. 원본 고덕지도 링크에서 이 지점을 확인할 수 있습니다.',status:'이전 주소 반영',source:'https://blog.naver.com/yyybinu/224478449601',amap:'https://surl.amap.com/1BQwSKQx1e3cu',verify:'https://surl.amap.com/1BQwSKQx1e3cu',precision:'원본 고덕지도 위치'},
 {id:'library',photo:{"path":"https://english.shanghai.gov.cn/cmsres/dd/dd622da77a1741b9bfc7d3e2ea21556d/0b0a63b1fb37d784d37256296811004c.jpg","source":"https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/b8ee587b549e44b898e1c972264ec0d1.html","credit":"VCG · 상하이시 공식 안내"},name:'쉬자후이 도서관',en:'Zikawei Library',cn:'徐家汇书院',cat:'other',area:'쉬자후이',address:'徐汇区漕溪北路158号',lat:31.1924956,lng:121.4325166,desc:'책과 빛이 쌓이는 공간, 쉬자후이 서원',note:'현대식 徐家汇书院 / Zikawei Library를 담았습니다. 인근의 역사 도서관 徐家汇藏书楼와는 별도 시설입니다. 입장과 예약 안내는 방문 전 확인하세요.',source:'https://blog.naver.com/mzbestmenu/224160813258',verify:'https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/b8ee587b549e44b898e1c972264ec0d1.html',precision:'건물 위치'},
-{id:'harmay',photo:{"path":"https://english.shanghai.gov.cn/cmsres/c1/c14d82298af845dab8ee418857685a83/5da4d68d01ffe899b5ada7355657e44a.png","source":"https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20250605/fc354fd4cdf2483593aaf26ffbc1e680.html","credit":"쉬후이구 문화관광국"},name:'HARMAY',ko:'하메이',en:'HARMAY · Wukang / Anfu',cn:'HARMAY 話梅（武康路店）',cat:'other',area:'우캉루·안푸루',address:'徐汇区武康路55号（安福路路口）',lat:31.2152495,lng:121.4360695,desc:'화장품과 향수',source:'https://www.harmay.com/',verify:'https://localshanghai.com/where-to-buy-chinese-makeup-shanghai/',precision:'OSM 매장 위치'}
+{id:'harmay',photo:{"path":"https://english.shanghai.gov.cn/cmsres/c1/c14d82298af845dab8ee418857685a83/5da4d68d01ffe899b5ada7355657e44a.png","source":"https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20250605/fc354fd4cdf2483593aaf26ffbc1e680.html","credit":"쉬후이구 문화관광국"},name:'HARMAY',ko:'하메이',en:'HARMAY · Wukang / Anfu',cn:'HARMAY 話梅（武康路店）',cat:'other',area:'우캉루·안푸루',address:'徐汇区武康路55号（安福路路口）',lat:31.2152495,lng:121.4360695,desc:'화장품과 향수',source:'https://www.harmay.com/',verify:'https://localshanghai.com/where-to-buy-chinese-makeup-shanghai/',precision:'OSM 매장 위치'},
+{id:'yuyuan',name:'예원',en:'Yu Garden',cn:'豫园',cat:'building',area:'예원·라오시먼',address:'黄浦区安仁街218号',lat:31.2272,lng:121.4921,approx:true,desc:'명나라 정원과 옛 상하이 거리',note:'여러 여행 안내에 따르면 화–일 09:00–16:30, 마지막 입장 16:00, 월요일 휴관(일부 공휴일 제외)입니다. 표는 당일만 유효합니다. 방문 전 공식 채널에서 운영 시간을 확인하세요.',source:'https://www.trip.com/guide/attraction/yu-garden-tickets.html',verify:'https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html',precision:'정원 주변 대략 위치'},
+{id:'xintiandi',name:'신톈디',en:'Xintiandi',cn:'新天地',cat:'building',area:'신톈디',address:'黄浦区太仓路181弄',lat:31.2195,lng:121.4740,approx:true,desc:'스쿠먼 건물을 고친 저녁 산책 거리',note:'스쿠먼 골목을 식당·카페·상점으로 바꾼 거리입니다. 숙소(상하이 시티호텔)에서 택시로 5분 안팎입니다.',source:'https://www.xintiandi.com/',verify:'https://www.xintiandi.com/',precision:'거리 중심 대략 위치'},
 ];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
@@ -63,13 +65,14 @@ const TRIP = [
   {t:'15:30',id:'columbia',tip:'옛 수영장과 역사 건물'},
   {t:'16:45',id:'maison',tip:'빌라 숍 구경'},
   {t:'18:30',id:'hong',tip:'홍차오까지 택시 25분. 매운 정도 조절 가능'}]},
-{date:'12/9',dow:'수',title:'마지막 날 · 와이탄·홍커우·푸둥',memo:'귀국편은 12/10(목) 02:15 푸둥공항 출발 → 04:55 인천 도착. 사실상 9일 밤 비행기라 하루를 꽉 채워 써요. 23:15까지 공항 도착.',stops:[
-  {t:'10:30',label:'체크아웃 · 짐 맡기기',tip:'체크아웃 마감은 12:00. 록번드 11시 개관에 맞춰 조금 일찍 나와요. 짐 보관 무료, 밤에 찾으러 온다고 말하기'},
-  {t:'11:00',id:'ram',tip:'개관 시간에 맞춰 입장'},
-  {t:'12:30',id:'lao',tip:'택시 15분. 콘크리트 회랑 산책'},
-  {t:'14:00',id:'dim',tip:'루자쭈이 정대광장. 딤섬 점심'},
-  {t:'15:30',label:'루자쭈이 강변 산책 · 상하이타워 전망대(선택)',tip:'해 질 무렵 강 건너 와이탄이 잘 보여요'},
-  {t:'18:00',label:'저녁 · 마지막 쇼핑 (자유)',tip:'놓친 곳 다시 가기 좋은 시간'},
+{date:'12/9',dow:'수',title:'마지막 날 · 예원·와이탄·푸둥·신톈디',memo:'귀국편은 12/10(목) 02:15 푸둥공항 출발 → 04:55 인천 도착. 사실상 9일 밤 비행기라 하루를 꽉 채워 써요. 23:15까지 공항 도착.',stops:[
+  {t:'09:30',label:'체크아웃 · 짐 맡기기',tip:'체크아웃 마감은 12:00이지만 예원 때문에 일찍. 짐 보관 무료, 밤에 찾으러 온다고 말하기'},
+  {t:'10:00',id:'yuyuan',tip:'택시 15분. 수요일 운영(월요일만 휴관). 정원 1시간 + 주변 옛 거리'},
+  {t:'11:30',id:'ram',tip:'택시 10분'},
+  {t:'13:00',id:'lao',tip:'택시 15분. 콘크리트 회랑 산책'},
+  {t:'14:30',id:'dim',tip:'루자쭈이 정대광장. 늦은 딤섬 점심'},
+  {t:'16:00',label:'루자쭈이 강변 산책 · 상하이타워 전망대(선택)',tip:'해 질 무렵 강 건너 와이탄이 잘 보여요'},
+  {t:'18:00',id:'xintiandi',tip:'택시 20분. 저녁 먹고 마지막 산책·쇼핑. 숙소에서 5분 거리'},
   {t:'20:00',label:'발마사지 · 휴식 (선택)',tip:'새벽 비행 전 몸 풀기'},
   {t:'21:30',label:'숙소에서 짐 찾고 푸둥공항으로',tip:'택시 50–60분. 자기부상열차는 밤에 일찍 끊겨요'},
   {t:'22:30',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
