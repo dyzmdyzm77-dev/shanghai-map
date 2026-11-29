@@ -174,3 +174,7 @@ select.chip.on{background-color:var(--brand);color:#fff;background-image:url("da
 .more-photos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 18px 0}
 .more-photos span{font-size:12px;color:var(--muted);margin-right:2px}
 .more-photos a{font-size:13px;padding:6px 11px;border-radius:16px;border:1px solid var(--line);text-decoration:none;color:var(--brand);background:#fff}
+
+.item.active{background:#eef4f1;box-shadow:inset 3px 0 var(--brand)}
+.item.active h2::after{content:'  · 한 번 더 누르면 상세';font-size:11px;font-weight:400;color:var(--muted)}
+.item.stay.active h2::after{content:''}

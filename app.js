@@ -170,7 +170,7 @@ function renderList(items){
       const c = catOf(p.cat);
       if (p.id === 'hotel') return `<li class="item stay" data-id="${p.id}" style="--c:${c.color}"><div class="time">${s.t}</div><div class="item-text"><div class="item-meta"><span class="stay-ico">${catIcon(c)}</span><b>${esc(s.label || '숙소')}</b></div><h2>${esc(nameOf(p))}</h2>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}</div></li>`;
       n++;
-      return `<li class="item ${state.selected === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
+      return `<li class="item ${(state.selected || state.focus) === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
         <div class="time">${s.t}</div>
         <div class="item-text">
           <div class="item-meta"><em class="step">${n}</em><b>${c.name}</b>·<span>${esc(p.area)}</span></div>
@@ -184,7 +184,7 @@ function renderList(items){
   }
   $('#list').innerHTML = items.length ? items.map((p, i) => {
     const c = catOf(p.cat), on = saved.has(p.id);
-    return `<li class="item ${state.selected === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
+    return `<li class="item ${(state.selected || state.focus) === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
       <div class="item-text">
         <div class="item-meta">${day ? `<em class="step">${i + 1}</em>` : ''}<b>${c.name}</b>·<span>${esc(p.area)}</span></div>
         <h2>${esc(nameOf(p))}</h2>
@@ -198,7 +198,11 @@ function renderList(items){
 $('#list').addEventListener('click', e => {
   if (suppressClick) return;
   if (e.target.closest('#resetAll')) { Object.assign(state, {cat:'all', area:'all', q:'', onlySaved:false}); $('#q').value=''; $('#clearQ').hidden=true; update(true); return; }
-  const li = e.target.closest('.item'); if (li) select(li.dataset.id);
+  const li = e.target.closest('.item[data-id]'); if (!li) return;
+  const id = li.dataset.id;
+  // 일차 목록: 처음 누르면 지도만 이동(목록 유지), 선택된 걸 다시 누르면 상세.
+  if (state.day != null && state.focus !== id) { focusPlace(id); return; }
+  select(id);
 });
 
 /* ───────────── Detail ───────────── */
@@ -372,10 +376,17 @@ for (const p of PLACES) {
   el.addEventListener('click', e => { e.stopPropagation(); select(p.id); });
   markers.set(p.id, new maplibregl.Marker({ element: el, anchor: 'left', offset: [-14, 0] }).setLngLat([p.lng, p.lat]).addTo(map));
 }
+function focusPlace(id){
+  const p = byId(id); if (!p) return;
+  state.focus = id;
+  document.querySelectorAll('#list .item').forEach(el => el.classList.toggle('active', el.dataset.id === id));
+  highlightMarkers();
+  if (p.lat) flyToPlace(p);
+}
 function highlightMarkers(){
   for (const [id, m] of markers) {
     const el = m.getElement();
-    el.classList.toggle('active', id === state.selected);
+    el.classList.toggle('active', id === (state.selected || state.focus));
   }
 }
 function showMarkers(items){
@@ -433,6 +444,7 @@ $('#clearQ').onclick = () => { $('#q').value = ''; $('#clearQ').hidden = true; s
 
 /* ───────────── Update ───────────── */
 function update(fit = false){
+  state.focus = null;
   const items = filtered();
   renderChips();
   if (state.selected) { $('#detailView').hidden = true; $('#listView').hidden = false; state.selected = null; if (history.state?.place) history.replaceState(null, '', location.pathname); highlightMarkers(); }
