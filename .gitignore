@@ -1,0 +1,12 @@
+_old/
+.claude/
+tour.js
+tour-3d.js
+map-2d.js
+miniature-models.js
+leaflet.js
+leaflet.css
+vendor/leaflet-vectorgrid.js
+vendor/three.module.js
+vendor/three-LICENSE.txt
+.DS_Store

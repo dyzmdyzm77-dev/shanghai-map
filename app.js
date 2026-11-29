@@ -1,0 +1,417 @@
+import * as maplibregl from './vendor/maplibre-gl.js?v=6.2.0';
+
+/* global CATEGORIES, PLACES */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mobileQuery = matchMedia('(max-width: 767px)');
+const isMobile = () => mobileQuery.matches;
+
+/* ───────────── Data ───────────── */
+const ICONS = {
+  museum:'<path d="M3 9h18L12 3 3 9ZM5 11v8m5-8v8m4-8v8m5-8v8M3 21h18"/>',
+  shop:'<path d="M4 10v11h16V10M3 10l2-7h14l2 7M3 10c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0M9 21v-7h6v7"/>',
+  building:'<path d="M4 21V6l8-3v18M12 9h8v12M8 7v1m0 3v1m0 3v1m8-3v1m0 3v1M2 21h20"/>',
+  coffee:'<path d="M4 8h13v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm13 1h2a3 3 0 0 1 0 6h-2M7 2v3m4-3v3m4-3v3"/>',
+  food:'<path d="M5 3v6c0 4 6 4 6 0V3M8 3v18M20 3c-5 1-6 9 0 10V3Zm0 10v8"/>',
+  camera:'<path d="M8 6l2-3h4l2 3h5v14H3V6h5Z"/><circle cx="12" cy="13" r="4"/>',
+};
+const UI = {
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+  route:'<path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 15V9a3 3 0 0 1 3-3h4M18 9v6a3 3 0 0 1-3 3h-4"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  zh:'<path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-4 7-6 8M13 21l4-9 4 9M14.5 18h5"/>',
+};
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const catOf = id => CATEGORIES.find(c => c.id === id);
+const catIcon = c => svg(ICONS[c.icon]);
+const nameOf = p => p.ko || p.name;
+const subOf = p => p.ko ? p.name : p.en;
+
+// Amap coordinates are GCJ-02; convert to WGS84 so they line up with OSM tiles.
+function gcjToWgs(lat, lng){
+  const pi=Math.PI,a=6378245,ee=.006693421622965943;const x=lng-105,y=lat-35;
+  let dlat=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));
+  dlat+=(20*Math.sin(6*x*pi)+20*Math.sin(2*x*pi))*2/3;dlat+=(20*Math.sin(y*pi)+40*Math.sin(y/3*pi))*2/3;dlat+=(160*Math.sin(y/12*pi)+320*Math.sin(y*pi/30))*2/3;
+  let dlng=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));
+  dlng+=(20*Math.sin(6*x*pi)+20*Math.sin(2*x*pi))*2/3;dlng+=(20*Math.sin(x*pi)+40*Math.sin(x/3*pi))*2/3;dlng+=(150*Math.sin(x/12*pi)+300*Math.sin(x/30*pi))*2/3;
+  const rad=lat/180*pi,magic=1-ee*Math.sin(rad)**2,sq=Math.sqrt(magic);
+  dlat=dlat*180/((a*(1-ee))/(magic*sq)*pi);dlng=dlng*180/(a/sq*Math.cos(rad)*pi);
+  return [lat-dlat,lng-dlng];
+}
+PLACES.forEach((p, i) => { p.num = i + 1; if (p.gcj) [p.lat, p.lng] = gcjToWgs(p.lat, p.lng); });
+const AREAS = [...new Set(PLACES.map(p => p.area))].filter(a => a && a !== '위치 확인 필요');
+
+/* ───────────── State ───────────── */
+const SAVE_KEY = 'shanghai-saved-v1';
+let saved = new Set();
+try { const d = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]'); if (Array.isArray(d)) saved = new Set(d); } catch {}
+const state = { cat:'all', area:'all', q:'', onlySaved:false, selected:null, day:null };
+const byId = id => PLACES.find(p => p.id === id);
+
+function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch {} }
+function filtered(){
+  if (state.day != null) return TRIP[state.day].stops.map(byId).filter(Boolean);
+  const q = state.q;
+  return PLACES.filter(p =>
+    (state.cat === 'all' || p.cat === state.cat) &&
+    (state.area === 'all' || p.area === state.area) &&
+    (!state.onlySaved || saved.has(p.id)) &&
+    (!q || `${p.name} ${p.ko||''} ${p.en} ${p.cn} ${p.area} ${p.desc} ${p.address}`.toLowerCase().includes(q)));
+}
+let toastTimer;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2000); }
+
+/* ───────────── Bottom sheet ───────────── */
+const sheet = $('#sheet'), body = $('#sheetBody'), root = document.documentElement;
+let snap = 'half';
+function snapHeights(){
+  const vh = window.innerHeight;
+  const top = $('#topbar').getBoundingClientRect().bottom;
+  return { peek: 96, half: Math.round(vh * .46), full: vh - top + 4 };
+}
+function setVisible(px, animate = true){
+  sheet.classList.toggle('dragging', !animate);
+  root.style.setProperty('--sheet-visible', isMobile() ? px + 'px' : '0px');
+}
+function setSnap(name){
+  if (!isMobile()) { setVisible(0); return; }
+  snap = name;
+  const h = snapHeights();
+  sheet.classList.toggle('full', name === 'full');
+  $('#fabs').classList.toggle('hide', name === 'full');
+  setVisible(h[name]);
+  if (name !== 'full') body.scrollTop = 0;
+}
+// Drag handling: grip always drags; the body drags unless it is full and scrolled.
+(() => {
+  let startY = 0, startH = 0, lastY = 0, lastT = 0, vel = 0, active = false, decided = false;
+  sheet.addEventListener('pointerdown', e => {
+    if (!isMobile() || e.button > 0) return;
+    if (e.target.closest('button, a, input, select') && !e.target.closest('.grip')) { active = 'maybe'; }
+    else active = true;
+    decided = false;
+    startY = lastY = e.clientY; lastT = e.timeStamp; vel = 0;
+    startH = snapHeights()[snap];
+  });
+  window.addEventListener('pointermove', e => {
+    if (!active) return;
+    const dy = e.clientY - startY;
+    if (!decided) {
+      if (Math.abs(dy) < 8) return;
+      decided = true;
+      const onGrip = e.target.closest?.('.grip');
+      if (snap === 'full' && !onGrip && (body.scrollTop > 0 || dy < 0)) { active = false; return; }
+      active = true;
+      try { sheet.setPointerCapture(e.pointerId); } catch {}
+    }
+    const h = snapHeights();
+    const next = Math.max(h.peek - 30, Math.min(h.full, startH - dy));
+    setVisible(next, false);
+    const dt = e.timeStamp - lastT; if (dt > 0) vel = (e.clientY - lastY) / dt;
+    lastY = e.clientY; lastT = e.timeStamp;
+  });
+  const end = () => {
+    if (!active) return;
+    const wasDrag = decided && active === true;
+    active = false;
+    if (!wasDrag) return;
+    sheet.classList.remove('dragging');
+    const h = snapHeights();
+    const cur = parseFloat(getComputedStyle(root).getPropertyValue('--sheet-visible'));
+    let target;
+    if (vel < -0.5) target = cur > h.half ? 'full' : 'half';
+    else if (vel > 0.5) target = cur < h.half ? 'peek' : 'half';
+    else target = ['peek','half','full'].reduce((a, b) => Math.abs(h[b] - cur) < Math.abs(h[a] - cur) ? b : a);
+    setSnap(target);
+    suppressClick = true; setTimeout(() => suppressClick = false, 50);
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+})();
+let suppressClick = false;
+$('#grip').addEventListener('click', () => setSnap(snap === 'peek' ? 'half' : snap === 'half' ? 'full' : 'half'));
+
+/* ───────────── Chips ───────────── */
+function renderChips(){
+  const chip = (attrs, label, pressed, color) =>
+    `<button class="chip" type="button" ${attrs} aria-pressed="${pressed}" ${color ? `style="--c:${color}"` : ''}>${label}</button>`;
+  $('#chips').innerHTML =
+    chip('data-cat="all"', '전체', state.day == null && state.cat === 'all' && !state.onlySaved) +
+    TRIP.map((d, i) => `<button class="chip day" type="button" data-day="${i}" aria-pressed="${state.day === i}">${d.date.split('/')[1]}일 ${d.dow}</button>`).join('') +
+    chip('data-saved', `${svg(UI.heart)}저장 ${saved.size || ''}`, state.onlySaved, 'var(--heart)') +
+    CATEGORIES.filter(c => PLACES.some(p => p.cat === c.id))
+      .map(c => chip(`data-cat="${c.id}"`, `${catIcon(c)}${c.name}`, state.cat === c.id, c.color)).join('') +
+    `<select class="chip ${state.area !== 'all' ? 'on' : ''}" id="area" aria-label="동네 선택">
+       <option value="all">동네 전체</option>
+       ${AREAS.map(a => `<option ${a === state.area ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+     </select>`;
+}
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('day' in b.dataset) { const d = Number(b.dataset.day); state.day = state.day === d ? null : d; if (state.day != null) { Object.assign(state, {cat:'all', area:'all', q:'', onlySaved:false}); $('#q').value=''; $('#clearQ').hidden=true; } update(true); return; }
+  state.day = null;
+  if ('saved' in b.dataset) { state.onlySaved = !state.onlySaved; if (state.onlySaved) state.cat = 'all'; }
+  else { state.cat = b.dataset.cat === state.cat ? 'all' : b.dataset.cat; if (b.dataset.cat === 'all') { state.onlySaved = false; state.area = 'all'; } }
+  update(true);
+});
+$('#chips').addEventListener('change', e => { if (e.target.id === 'area') { state.day = null; state.area = e.target.value; update(true); } });
+
+/* ───────────── List ───────────── */
+function thumb(p){
+  const c = catOf(p.cat);
+  return p.photo?.path
+    ? `<img class="thumb" src="${esc(p.photo.path)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="--c:${c.color}" onerror="this.outerHTML='<div class=&quot;thumb&quot; style=&quot;--c:${c.color}&quot;>${catIcon(c).replace(/"/g,'&quot;')}</div>'">`
+    : `<div class="thumb" style="--c:${c.color}">${catIcon(c)}</div>`;
+}
+function renderList(items){
+  const day = state.day != null ? TRIP[state.day] : null;
+  $('#listTitle').textContent = day ? `${day.date} (${day.dow}) ${day.title}` : '상하이 취향 지도';
+  $('#count').textContent = `${items.length}곳`;
+  $('#dayMemo').hidden = !day; $('#dayMemo').textContent = day ? day.memo : '';
+  $('#list').innerHTML = items.length ? items.map((p, i) => {
+    const c = catOf(p.cat), on = saved.has(p.id);
+    return `<li class="item ${state.selected === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
+      <div class="item-text">
+        <div class="item-meta">${day ? `<em class="step">${i + 1}</em>` : ''}<b>${c.name}</b>·<span>${esc(p.area)}</span></div>
+        <h2>${esc(nameOf(p))}</h2>
+        <p>${esc(p.desc)}</p>
+        ${p.status ? `<span class="badge">${esc(p.status)}</span>` : ''}
+      </div>
+      ${thumb(p)}
+    </li>`;
+  }).join('') : `<li class="empty">조건에 맞는 장소가 없어요.<br><button type="button" id="resetAll">필터 초기화</button></li>`;
+}
+$('#list').addEventListener('click', e => {
+  if (suppressClick) return;
+  if (e.target.closest('#resetAll')) { Object.assign(state, {cat:'all', area:'all', q:'', onlySaved:false}); $('#q').value=''; $('#clearQ').hidden=true; update(true); return; }
+  const li = e.target.closest('.item'); if (li) select(li.dataset.id);
+});
+
+/* ───────────── Detail ───────────── */
+function amapUrl(p){ return p.amap || `https://uri.amap.com/search?keyword=${encodeURIComponent(p.cn + ' ' + p.address.replace(/（.*?）/g, ''))}&city=上海&view=map&src=shanghaiwalkbook`; }
+function routeUrl(p){ return `https://www.google.com/maps/dir/?api=1&destination=${p.lat ? `${p.lat},${p.lng}` : encodeURIComponent(p.cn + ' ' + p.address)}`; }
+function renderDetail(p){
+  const c = catOf(p.cat), on = saved.has(p.id), ph = p.photo;
+  const src = ph && (ph.source || (ph.file ? 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ph.file) : ''));
+  $('#detailView').innerHTML = `
+    <div class="detail-top">
+      <button class="icon-btn" type="button" data-act="back" aria-label="목록으로">${svg(UI.back)}</button>
+      <span class="grow"></span>
+      <button class="icon-btn" type="button" data-act="back" aria-label="닫기">${svg(UI.close)}</button>
+    </div>
+    <div class="detail-head" style="--c:${c.color}">
+      <div class="detail-cat">${c.name} <span>· ${esc(p.area)}</span></div>
+      <h2>${esc(nameOf(p))}</h2>
+      <p class="detail-sub">${esc(subOf(p))}</p>
+    </div>
+    <div class="actions">
+      ${p.lat ? `<a class="action primary" href="${esc(routeUrl(p))}" target="_blank" rel="noopener"><i>${svg(UI.route)}</i>길찾기</a>
+      <a class="action" href="${esc(amapUrl(p))}" target="_blank" rel="noopener"><i>${svg(UI.map)}</i>고덕지도</a>`
+      : `<a class="action primary" href="${esc(p.source)}" target="_blank" rel="noopener"><i>${svg(UI.link)}</i>문의하기</a><span></span>`}
+      <button class="action ${on ? 'on' : ''}" type="button" data-act="save"><i>${svg(on ? UI.heart.replace('<path', '<path fill="currentColor"') : UI.heart)}</i>${on ? '저장됨' : '저장'}</button>
+      <button class="action" type="button" data-act="copy"><i>${svg(UI.copy)}</i>주소 복사</button>
+    </div>
+    ${ph?.path ? `<figure class="photo"><img src="${esc(ph.path)}" alt="${esc(nameOf(p))}" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
+      <figcaption>${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(ph.credit || '사진 출처')}</a>` : esc(ph.credit || '')}${ph.license ? ` · CC ${esc(ph.license.replace('/', ' ').toUpperCase())}` : ''}</figcaption></figure>` : ''}
+    ${p.status ? `<div class="warn">${esc(p.status)}</div>` : ''}
+    <p class="desc">${esc(p.desc)}</p>
+    ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+    <div class="info">
+      <div class="row">${svg(UI.pin)}<div><span class="k">주소</span>${esc(p.address)}</div></div>
+      <div class="row">${svg(UI.zh)}<div><span class="k">중국어 이름 (택시·검색용)</span>${esc(p.cn)}</div></div>
+      ${p.precision ? `<div class="row">${svg(UI.info)}<div><span class="k">핀 정확도</span>${esc(p.precision)}${p.approx ? ' · 실제 입구는 고덕지도에서 확인하세요' : ''}</div></div>` : ''}
+      ${p.verify || p.source ? `<div class="row">${svg(UI.link)}<div><span class="k">참고 링크</span>${[p.source, p.verify].filter((v, i, a) => v && a.indexOf(v) === i).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48))}</a>`).join('<br>')}</div></div>` : ''}
+    </div>`;
+}
+$('#detailView').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b || suppressClick) return;
+  const p = PLACES.find(x => x.id === state.selected);
+  if (b.dataset.act === 'back') { history.state?.place ? history.back() : deselect(); }
+  if (b.dataset.act === 'save') { saved.has(p.id) ? saved.delete(p.id) : saved.add(p.id); persist(); renderDetail(p); renderChips(); toast(saved.has(p.id) ? '저장했어요' : '저장을 취소했어요'); }
+  if (b.dataset.act === 'copy') {
+    try { await navigator.clipboard.writeText(`${p.cn} ${p.address}`); toast('중국어 이름과 주소를 복사했어요'); }
+    catch { toast('주소를 길게 눌러 복사해 주세요'); }
+  }
+});
+
+function select(id, { push = true, fly = true } = {}){
+  const p = PLACES.find(x => x.id === id); if (!p) return;
+  state.selected = id;
+  renderDetail(p);
+  $('#listView').hidden = true; $('#detailView').hidden = false; body.scrollTop = 0;
+  sheet.setAttribute('aria-label', nameOf(p));
+  if (push) history.pushState({ place: id }, '', '#' + id);
+  if (isMobile()) setSnap('half');
+  highlightMarkers();
+  if (fly && p.lat) flyToPlace(p);
+}
+function deselect(){
+  state.selected = null;
+  $('#detailView').hidden = true; $('#listView').hidden = false;
+  sheet.setAttribute('aria-label', '장소 목록');
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  highlightMarkers();
+  renderList(filtered());
+}
+window.addEventListener('popstate', e => {
+  const id = e.state?.place || decodeURIComponent(location.hash.slice(1));
+  PLACES.some(p => p.id === id) ? select(id, { push:false }) : deselect();
+});
+
+/* ───────────── Map ───────────── */
+const SH_BOUNDS = [[121.15, 31.0], [121.75, 31.45]];
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://tiles.openfreemap.org/styles/liberty',
+  center: [121.455, 31.222], zoom: 12, minZoom: 9, maxZoom: 19,
+  maxBounds: SH_BOUNDS, attributionControl: { compact: true },
+  pitchWithRotate: true, dragRotate: true,
+  localIdeographFontFamily: "'Noto Sans KR','Apple SD Gothic Neo',sans-serif",
+});
+map.touchZoomRotate.enableRotation();
+
+function padding(){
+  const top = $('#topbar').getBoundingClientRect().bottom + 16;
+  if (!isMobile()) return { top: 60, bottom: 60, left: 60, right: 80 };
+  const sheetH = parseFloat(getComputedStyle(root).getPropertyValue('--sheet-visible')) || 0;
+  return { top, bottom: Math.min(sheetH, window.innerHeight * .55) + 48, left: 40, right: 64 };
+}
+function flyToPlace(p){
+  map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 15.5), padding: padding(), duration: 900, essential: true });
+}
+function fitAll(items, animate = true){
+  const pts = items.filter(p => p.lat);
+  if (!pts.length) return;
+  if (pts.length === 1) { flyToPlace(pts[0]); return; }
+  const b = new maplibregl.LngLatBounds();
+  pts.forEach(p => b.extend([p.lng, p.lat]));
+  map.fitBounds(b, { padding: padding(), maxZoom: 15, duration: animate ? 800 : 0 });
+}
+
+// Korean labels where OSM has them, otherwise the local name.
+function localizeLabels(){
+  for (const layer of map.getStyle().layers) {
+    if (layer.type !== 'symbol' || !map.getLayoutProperty(layer.id, 'text-field')) continue;
+    if (/shield|housenumber/.test(layer.id)) continue;
+    map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name:ko'], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']]);
+  }
+}
+
+// 3D buildings toggle
+let is3D = false;
+function set3D(on){
+  is3D = on;
+  $('#btn3d').setAttribute('aria-pressed', String(on));
+  if (map.getLayer('building-3d')) {
+    map.setLayoutProperty('building-3d', 'visibility', on ? 'visible' : 'none');
+  }
+  map.easeTo({ pitch: on ? 55 : 0, bearing: on ? map.getBearing() || -15 : 0, zoom: on ? Math.max(map.getZoom(), 15) : map.getZoom(), duration: 700 });
+}
+$('#btn3d').onclick = () => set3D(!is3D);
+$('#btnFit').onclick = () => fitAll(filtered());
+
+// My location
+let meMarker;
+$('#btnLocate').onclick = () => {
+  if (!navigator.geolocation) { toast('위치를 사용할 수 없어요'); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    const ll = [pos.coords.longitude, pos.coords.latitude];
+    if (ll[0] < SH_BOUNDS[0][0] || ll[0] > SH_BOUNDS[1][0] || ll[1] < SH_BOUNDS[0][1] || ll[1] > SH_BOUNDS[1][1]) { toast('지금은 상하이 밖에 있어요'); return; }
+    if (!meMarker) { const el = document.createElement('div'); el.className = 'me-dot'; meMarker = new maplibregl.Marker({ element: el }); }
+    meMarker.setLngLat(ll).addTo(map);
+    map.flyTo({ center: ll, zoom: 16, padding: padding() });
+  }, () => toast('위치 권한을 허용해 주세요'), { enableHighAccuracy: true, timeout: 8000 });
+};
+
+// Markers
+const markers = new Map();
+for (const p of PLACES) {
+  if (!p.lat) continue;
+  const c = catOf(p.cat);
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'pin';
+  el.style.setProperty('--c', c.color);
+  el.setAttribute('aria-label', nameOf(p));
+  el.innerHTML = `<span class="pin-dot">${catIcon(c)}</span><span class="pin-label">${esc(nameOf(p))}</span>`;
+  el.addEventListener('click', e => { e.stopPropagation(); select(p.id); });
+  markers.set(p.id, new maplibregl.Marker({ element: el, anchor: 'left', offset: [-14, 0] }).setLngLat([p.lng, p.lat]).addTo(map));
+}
+function highlightMarkers(){
+  for (const [id, m] of markers) {
+    const el = m.getElement();
+    el.classList.toggle('active', id === state.selected);
+  }
+}
+function showMarkers(items){
+  const ids = new Set(items.map(p => p.id));
+  const order = state.day != null ? TRIP[state.day].stops : null;
+  for (const [id, m] of markers) {
+    const el = m.getElement();
+    el.style.display = ids.has(id) || id === state.selected ? '' : 'none';
+    const n = order ? order.indexOf(id) : -1;
+    el.querySelector('.pin-dot').innerHTML = n >= 0 ? `<b>${n + 1}</b>` : catIcon(catOf(byId(id).cat));
+  }
+  drawRoute(order ? items.filter(p => p.lat) : []);
+}
+function drawRoute(stops){
+  const data = { type:'Feature', geometry:{ type:'LineString', coordinates: stops.map(p => [p.lng, p.lat]) } };
+  if (!map.getSource('route')) { pendingRoute = stops; return; }
+  map.getSource('route').setData(stops.length > 1 ? data : { type:'FeatureCollection', features:[] });
+}
+let pendingRoute = [];
+const updateZoomClass = () => $('#map').classList.toggle('map-far', map.getZoom() < 13.3);
+map.on('zoom', updateZoomClass); updateZoomClass();
+map.on('click', () => { if (isMobile() && state.selected == null) setSnap('peek'); });
+
+map.on('load', () => {
+  localizeLabels();
+  map.addSource('route', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+  map.addLayer({ id:'route', type:'line', source:'route', layout:{ 'line-cap':'round', 'line-join':'round' },
+    paint:{ 'line-color':'#184d42', 'line-width':3, 'line-opacity':.75, 'line-dasharray':[1.5, 1.5] } });
+  drawRoute(pendingRoute);
+  if (map.getLayer('building-3d')) map.setLayoutProperty('building-3d', 'visibility', 'none');
+});
+map.on('error', e => console.warn('map error', e?.error?.message || e));
+
+/* ───────────── Search ───────────── */
+let searchTimer;
+$('#q').addEventListener('input', e => {
+  $('#clearQ').hidden = !e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { state.day = null; state.q = e.target.value.trim().toLowerCase(); update(true); }, 150);
+});
+$('#q').addEventListener('focus', () => { if (isMobile() && state.selected == null) setSnap('half'); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.target.blur(); const f = filtered(); if (f.length === 1) select(f[0].id); } });
+$('#clearQ').onclick = () => { $('#q').value = ''; $('#clearQ').hidden = true; state.q = ''; update(true); };
+
+/* ───────────── Update ───────────── */
+function update(fit = false){
+  const items = filtered();
+  renderChips();
+  if (state.selected) { $('#detailView').hidden = true; $('#listView').hidden = false; state.selected = null; if (history.state?.place) history.replaceState(null, '', location.pathname); highlightMarkers(); }
+  renderList(items);
+  showMarkers(items);
+  if (fit) fitAll(items);
+}
+
+function layout(){
+  root.style.setProperty('--top-h', $('#topbar').offsetHeight + 'px');
+  setSnap(isMobile() ? snap : 'half');
+}
+window.addEventListener('resize', layout);
+mobileQuery.addEventListener('change', layout);
+
+/* ───────────── Boot ───────────── */
+renderChips();
+renderList(filtered());
+layout();
+fitAll(PLACES, false);
+const initial = decodeURIComponent(location.hash.slice(1));
+if (PLACES.some(p => p.id === initial)) { history.replaceState({ place: initial }, '', '#' + initial); select(initial, { push:false }); }
