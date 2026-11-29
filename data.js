@@ -255,3 +255,335 @@ const EXTRA_PHOTOS = {
 }
 ]
 };
+
+// 블로그 사진 (개인용). 네이버 이미지 검색에서 장소가 보이는 사진만 골라 원본 링크와 함께 표시.
+const BLOG_PHOTOS = {
+"habiter": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA2MDFfMzgg%2FMDAxNzgwMzEwODIxMzUz.2p8QzuKxwtHXxZ3K7ZnDZgi7Yv6hG8Weh-u119CrxRkg.wypO7if6VWXk077NYH02UiUwoaBFAc094PfhowpDXxQg.JPEG%2FIMG%25A3%25DF1615.jpg&type=sc960_832",
+"source": "http://blog.naver.com/hiiyonii/224315087066",
+"credit": "네이버 블로그 · hiiyonii",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fshop1.phinf.naver.net%2F20260511_92%2F177848461134316Qpi_JPEG%2F112617431465827291_999875882.jpg&type=sc960_832",
+"source": "",
+"credit": "네이버 검색",
+"license": ""
+}
+],
+"zamani": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MDFfMjcx%2FMDAxNzU2Njk0NzExMjYz.70LZDFyuPUs6-ILgEfcoEsxFE2X3-a5cAN4Bpd44D8kg.wPAe8IDnYYdnx2yHXZ77J3eU4qUojmIP2KydsCulOQ4g.JPEG%2F20250830_153803.jpg&type=sc960_832",
+"source": "http://blog.naver.com/tigerhuns/223990825165",
+"credit": "네이버 블로그 · tigerhuns",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MDFfMjUg%2FMDAxNzU2Njk0ODE5NjU0.s7nMQJC-PYJDpcQzJZDZQFxqeZQKqJghs9E_ks-OO7Mg.o0J88g3SQcW9LGSpCp8X4Q3wDNx2D2yZ-ItriyFIcAAg.JPEG%2F20250830_154750.jpg&type=sc960_832",
+"source": "http://blog.naver.com/tigerhuns/223990825165",
+"credit": "네이버 블로그 · tigerhuns",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA2MjBfMjk3%2FMDAxNzgxOTM0MzQ3MDAx.RWYmUdwuDR2jbS3kn0ZUftygpjZDHj_AmaKvMyfvE4Qg._69YTAn-32mqhnqH-DgOUnOoKDME6vF6vo2oge081WEg.JPEG%2FIMG%25A3%25DF3411.jpg&type=sc960_832",
+"source": "http://blog.naver.com/nnuzeeh/224321857653",
+"credit": "네이버 블로그 · nnuzeeh",
+"license": ""
+}
+],
+"label": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjAyMTFfMTI0%2FMDAxNzcwODE4NDI4MTYw.OSj5x2oGvigrx12FavN0hPEdV529v77mx9ZOWlnCWVog.CXujMAMfumN3XSPFEg5IaqsEgJIIwGEKUjAydmuyHsEg.JPEG%2FKakaoTalk_20260209_232629909_05.jpg&type=sc960_832",
+"source": "http://blog.naver.com/guswn0306/224180661935",
+"credit": "네이버 블로그 · guswn0306",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjAyMTFfMTcg%2FMDAxNzcwODE4NDAzMTcy.13242AxkSxwyA9UHyVasaXf-0QFK2xCCHgFyDs6UIlIg.NRnDTAmqsW80sbrGEq67Ki882CwoIEM3Bt9bnYbdQ8Ug.JPEG%2FKakaoTalk_20260209_232629909_24.jpg&type=sc960_832",
+"source": "http://blog.naver.com/guswn0306/224180661935",
+"credit": "네이버 블로그 · guswn0306",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjAyMTFfMTc1%2FMDAxNzcwODE4NDA5MTA4.jES4m-k4ZWF1kjzHghTW4hMbO1nycjMw0yjatZhwbBEg.FI1_EYp8JjVeoNbV4H5tCHCa0awehVP7EhoyKOIo22Eg.JPEG%2FKakaoTalk_20260209_232629909_18.jpg&type=sc960_832",
+"source": "http://blog.naver.com/guswn0306/224180661935",
+"credit": "네이버 블로그 · guswn0306",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjAyMTFfMjM3%2FMDAxNzcwODE4NDE3NDE5.a3_YaIMwYJltPOFNEj-FQiRHGlyxd3puHK8P5X5eVfYg.OQ-WENCSiywT5nmxTjJYvAnxHjulfPhFPoYKcAOGJ_Mg.JPEG%2FKakaoTalk_20260209_232629909_09.jpg&type=sc960_832",
+"source": "http://blog.naver.com/guswn0306/224180661935",
+"credit": "네이버 블로그 · guswn0306",
+"license": ""
+}
+],
+"prada": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA1MTRfODAg%2FMDAxNzQ3MjAyNDE2ODE0.KW7Ad4P1C6kzKo51IXostIJv2N3FWMRdZRcP0i7qg3Ag.zVY6jLauv5lMtXSnyqE7RvSz1E2Of09OJh0VZNLBFG4g.JPEG%2FIMG_8352.JPG&type=sc960_832",
+"source": "http://blog.naver.com/ccc7155/223865489017",
+"credit": "네이버 블로그 · ccc7155",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA3MTlfMjgg%2FMDAxNzUyOTA3OTQ3NTIz.LibfyLpS9FFdcNZxScARrCSo4ioSb8SrJ-aLz6s8vAwg.XiPFegSfzxgl90n7BaZmPTca07UGfBQF5pvk5-JSx_sg.JPEG%2FIMG%25A3%25DF2528.JPG&type=sc960_832",
+"source": "http://blog.naver.com/danidaaaaa/223940745516",
+"credit": "네이버 블로그 · danidaaaaa",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MDVfNjcg%2FMDAxNzU3MDcwMzk3NzQx.YNxMSv0ZZyzi0B1_JE1woHHuIDDu52dPiiLE_s8MmEog.ezaysALQW4T3wbSX7AVMuJ0jmtnQVxej8_oEzBZbST8g.JPEG%2FIMG%25A3%25DF1381.jpg&type=sc960_832",
+"source": "http://blog.naver.com/nonghoshanghai/223996828055",
+"credit": "네이버 블로그 · nonghoshanghai",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjAxMjVfMTg1%2FMDAxNzY5MzQ0MjA5Mjkz.fRhzxxgVpY_2Vb9skLfloiehUDms6xazJ29HN1fBq5Ig.s0zgcLXhnmWyx3QvUuMlVP3PmiIwrwF9UE6_bVri8fQg.PNG%2Fimage.png&type=sc960_832",
+"source": "http://blog.naver.com/firstbbb/224159396591",
+"credit": "네이버 블로그 · firstbbb",
+"license": ""
+}
+],
+"spot": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTEyMTFfMjgx%2FMDAxNzY1NDM4NzMyNTI5.YR1qgRt-msfVFxBNGRzNYNVqBNT9YxutaJ97780uQVgg.ZDBQ2dI-45HNyJIz1irCDijMWSoWCb7KfcTSJRdktokg.JPEG%2FIMG%25A3%25DF5946.jpg&type=sc960_832",
+"source": "http://blog.naver.com/beautycjh13/224106218170",
+"credit": "네이버 블로그 · beautycjh13",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA4MjlfMTk0%2FMDAxNzU2Mzk0MzMzNjU0.FSd7yrxqUdpzDEjzDoE6rg6pbYWNoC_K7-1asW4umsgg.G2zDBCjpn9bwodZA5MiI9GyoGS60_LXmTcXHujpttUMg.JPEG%2FIMG%25A3%25DF9783.jpg&type=sc960_832",
+"source": "http://blog.naver.com/so_oy95/223995642778",
+"credit": "네이버 블로그 · so_oy95",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MTNfMjkg%2FMDAxNzU3NzM1NjgwMjQ1.p-hyrRL6Yb2SR0h6KUPrHpv1g8FWosOAzRDnR9SJLr4g.9s5-IPrxy7G_BXKDXUBnXF3aPNbiSqQb3ib-dvlFb2Ag.JPEG%2FIMG%25A3%25DF3309.jpg&type=sc960_832",
+"source": "http://blog.naver.com/blogdana/224016360568",
+"credit": "네이버 블로그 · blogdana",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MTNfMTYw%2FMDAxNzU3NzM1Njg2OTE0.CzUMZpfxAraxkq6HgQSQEaSMoyqoz87KWYejovFqUX0g.FXEQAYFbPbZ0h_bmo6pfSbFPluHPnSNphXoqmbuGmtIg.JPEG%2FIMG%25A3%25DF3221.jpg&type=sc960_832",
+"source": "http://blog.naver.com/blogdana/224016360568",
+"credit": "네이버 블로그 · blogdana",
+"license": ""
+}
+],
+"hen": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA2MDFfMjY3%2FMDAxNzgwMjk5OTQzNTUw.pqQpEZyTPkj0etFyZD_-y4NBuLD4viWv38wS8TF8rmYg.izNRngl4iKmIFcTEPExFYtbKiE8paBoTOWoC9GG6M8Ig.JPEG%2Fshanghai-longtimeago-interior-05.jpg&type=sc960_832",
+"source": "http://blog.naver.com/myttfamily/224302956465",
+"credit": "네이버 블로그 · myttfamily",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEwMDNfOTQg%2FMDAxNzkxMDE0NjE4OTgz.h3fqqKjyDv6kz-8C4NNsTnDIpoB-8CdoLz6TvPyeVI0g.7ddYMFwuA5eBq0X9JQLq0JpIPfqTQDgn0uI5Z2NqfG8g.JPEG%2Foutput%25A3%25DF3829239389.jpg&type=sc960_832",
+"source": "http://blog.naver.com/gmanduju_julju/224430429583",
+"credit": "네이버 블로그 · gmanduju_julju",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA4MTFfMTY0%2FMDAxNzg2NDI3NTAxODY4.l9JnxtY6qSguti5zR30CHqeQBXnQKHXPeJMIXaSpinIg.gYKPEg390pOzoCaW4TvJw0uuVoutoRJzOycr-QAq1qUg.JPEG%2FIMG%25A3%25DF1314.jpg&type=sc960_832",
+"source": "http://blog.naver.com/momopeach-/224375395027",
+"credit": "네이버 블로그 · momopeach-",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA5MDVfMjIy%2FMDAxNzg4NTg4ODUwNjg5.Is3MjcYe2Vr--9v6b9kZaFFghBiLy4q7noExdmscfIog.tSzp5f1UFhtx5siK-5yAHElANOE7d9dlngi0-FSbUlsg.JPEG%2F900_20260322_131926.jpg&type=sc960_832",
+"source": "http://blog.naver.com/ele_jin7371/224402176872",
+"credit": "네이버 블로그 · ele_jin7371",
+"license": ""
+}
+],
+"dim": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjAyMDdfMjk5%2FMDAxNzcwNDY2MTY1MzYw.eIOg5fjoNKsMUIj5Uk41a_WTxJI_LJ5QTpJ0uvuimK0g.8PzQ2tIew7Bij4PBfHcCZhlUa9tBLDWX0NpG2qe1mtUg.JPEG%2FIMG%25A3%25DF8806.jpg&type=sc960_832",
+"source": "http://blog.naver.com/hyunri2781/224184569193",
+"credit": "네이버 블로그 · hyunri2781",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA5MTdfODUg%2FMDAxNzg5NjIzODkxMzcy.EYIeOCfzwYh3qMgyiQ0iD0yqa3JYA0nqFTHur_wGK6Ig.FTLXHCpCwji_Hc_yE8Fu0qSH-i61W8wFhg0iFeGZeQYg.JPEG%2Foutput%25A3%25DF785835622.jpg&type=sc960_832",
+"source": "http://blog.naver.com/aromi_v/224414939148",
+"credit": "네이버 블로그 · aromi_v",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjAzMDZfMTQ3%2FMDAxNzcyNzU3NTM1MTUy.wBgF3wOtpxYe2_8Zuwl3euNOTz2E4tcnKXGYQvm4IAAg.Xqgqvur_0UCJdAdWwYahWYSSLXyACJj1QPvcqH4BNGgg.JPEG%2FIMG%25A3%25DF8332.JPG&type=sc960_832",
+"source": "http://blog.naver.com/mkjkjs20725/224206465699",
+"credit": "네이버 블로그 · mkjkjs20725",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA5MThfMjc5%2FMDAxNzg5NzIyNjk1NTQ5.BBJLaN5sEa43iQa21NFTPdJyf2b6bkNqofAZQC7IOyog.MpHqk9tMoYQZ8C0ULP7bjyBW9LarMBEHpWkx8S70gygg.JPEG%2FKakaoTalk_20260918_111338794_21.jpg&type=sc960_832",
+"source": "http://blog.naver.com/igersove5/224416511090",
+"credit": "네이버 블로그 · igersove5",
+"license": ""
+}
+],
+"mao": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA0MDFfMjc2%2FMDAxNzc1MDM4MTE1NTMy.GoT3RC-iun2OhRc0bK-1u3MhXHMZCJdIMpEHTY4VbB4g.ut_STOh41C93SB-QWtxD-7b8PWdtuq7cbYMISi5QV6Ug.JPEG%2FIMG%25A3%25DF4422.JPG&type=sc960_832",
+"source": "http://blog.naver.com/soyun991/224237463630",
+"credit": "네이버 블로그 · soyun991",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA3MjNfMjA1%2FMDAxNzUzMjY2MzYyMzcx.BqfJh2TYUM2tcmAnc7VJV3yI2YlZFqlYeRSynuVfEkMg.TWCc4FQUfTutBkTt_GLzAQxl8LN7fjBz0ILCU41x3wog.JPEG%2FIMG%25A3%25DF3259.JPG&type=sc960_832",
+"source": "http://blog.naver.com/tigung1107/224052114595",
+"credit": "네이버 블로그 · tigung1107",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA5MjJfMjU1%2FMDAxNzkwMDA4MjUwMDAy.UzDNnWscw2YIqnkrnq_wfHMORY-4E7VrF-EeX5VBzwEg.bPcZX_RDK2dh-hTg7F00csHD3H3DYZXqkO0VHNSATTcg.JPEG%2FIMG_7472.JPG&type=sc960_832",
+"source": "http://blog.naver.com/46wendy/224420417231",
+"credit": "네이버 블로그 · 46wendy",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA0MTRfMjI4%2FMDAxNzc2MTQyODcxMDIy.KttJM7Oeq6r_EfS1iqijYLNKp_EwprnGd0LNgC2Y8eQg.I_MUhgWFyEACuUIuSKn3t4YoGumcaw-V1mOHSmCSvZ4g.JPEG%2FIMG%25A3%25DF6964.JPG&type=sc960_832",
+"source": "http://blog.naver.com/lovewithuu/224251942467",
+"credit": "네이버 블로그 · lovewithuu",
+"license": ""
+}
+],
+"hong": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNDA1MDJfNjEg%2FMDAxNzE0NjM0OTA1MDM0.Qw2yUYcsIIsknD2wLp8d5hiqDZRpR7Mkio5Nw0mdOIYg.UlrG2Ke85uaifnBzThFBmYw1mwfdrUTsszGIJwN-8WQg.PNG%2Fimage.png&type=sc960_832",
+"source": "http://blog.naver.com/0nsh0/223435801645",
+"credit": "네이버 블로그 · 0nsh0",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTAzMjNfNjgg%2FMDAxNzQyNzA2NzgzNzAx.hiSSrpr1XhiDgEVC2J84pE9s9wvbjvrsNmkFNxHRZOYg.zJn25AJccl3BimFX9m8Y32mNItcrojN6IjytWy68fUAg.JPEG%2FIMG_1195.jpg&type=sc960_832",
+"source": "http://blog.naver.com/matoto____/223841889992",
+"credit": "네이버 블로그 · matoto____",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTAzMjhfODkg%2FMDAxNzQzMTE3NjI0Mjg5.Nb5JZcTCc3Asd_BRUafNXvOaKuPbn61VThsc_eUx9qYg.g-dCHa1zsAFdmUlOabdmmEQsVTSmYoa10VN30C_v9Fwg.JPEG%2FIMG_2999.jpg&type=sc960_832",
+"source": "http://blog.naver.com/yoowonlog/223814724286",
+"credit": "네이버 블로그 · yoowonlog",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTAzMjJfMTcz%2FMDAxNzQyNjE4ODA5OTA2.q3dylIEFfF0zjnAUBlBMQKZAFM-Msb6H7yz95hYnm9cg.08f6Ml6vX7d6dFIstZQomYnPYDpiHMqdePCrzojTaEkg.JPEG%2F900%25A3%25DF20250315%25A3%25DF212419.jpg&type=sc960_832",
+"source": "http://blog.naver.com/msinga/223815297688",
+"credit": "네이버 블로그 · msinga",
+"license": ""
+}
+],
+"sichuan": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2F20160512_34%2Fssun_hwaa_1463041135679f4wvM_JPEG%2FattachImage_4009313683.jpeg&type=sc960_832",
+"source": "http://blog.naver.com/ssun_hwaa/220715531096",
+"credit": "네이버 블로그 · ssun_hwaa",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTAxMDFfMTUz%2FMDAxNzM1NzM0NDQxNDI4.XHzq_ZEO6Wk6gQ7V-PCwvvW_1FpGT4ShE9Q4Q_WWbmAg.ardTY79a6wobV0vmtUjBwuoo2sj79mnbO8Ubf6fyTWsg.JPEG%2FIMG_2013.jpg&type=sc960_832",
+"source": "http://blog.naver.com/gml7337/223712206639",
+"credit": "네이버 블로그 · gml7337",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA1MDJfOTQg%2FMDAxNzQ2MTUyNjA4NTM0.2PKLvN5dIGFkLaovgCyyQYFUh8tCJ7abybhGTG98XmEg.j_NbFZdeaN13U6o5iYeVEO-L5vg-qZf9nmJI-C7Tpikg.JPEG%2FIMG_5181.JPG&type=sc960_832",
+"source": "http://blog.naver.com/brightj94/223855513478",
+"credit": "네이버 블로그 · brightj94",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyMTA0MTRfMTQ4%2FMDAxNjE4Mzk3MDA2MzY1.O90S3nrdxt-ywXdJq2PHyxHkQeiSKAiQYJ4DSya8Zkcg.By7b1Hyo8NqItpvp_rlKUkEHBLJEmixLTUeYVgVdAKEg.JPEG.chgml2004%2FIMG_7719.jpg&type=sc960_832",
+"source": "http://blog.naver.com/chgml2004/222310361655",
+"credit": "네이버 블로그 · chgml2004",
+"license": ""
+}
+],
+"xiao": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA2MDZfODUg%2FMDAxNzgwNzUxNzA1NjE3.BvFgqtTm6h8DVZ1gfCM3PYlChFI6-Z5nTbv7oDAT2i8g.9h_2hNr97fITZz_1o3grMH_LwxljDl4w10MKoRDhccsg.PNG%2F%25BB%25F3%25C7%25CF%25C0%25CC_%25C7%25F6%25C1%25F6%25C0%25CE_%25B8%25C0%25C1%25FD_%25C3%25DF%25C3%25B5_%25C8%25AB%25BC%25D2%25C0%25B0_%25B8%25C0%25C1%25FD_%25BB%25FE%25BF%25C0%25C7%25CE%25C6%25C7%25B5%25F0%25BF%25A3.png&type=sc960_832",
+"source": "http://blog.naver.com/ssdfgy/224308119769",
+"credit": "네이버 블로그 · ssdfgy",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA2MDZfMjQx%2FMDAxNzgwNzUwNDE4MDk4.IWSo-Ym8jsNFEBWWdOKyCWcjeub4A60vVVTQm76hnb0g.JbkZGJxe0OlWiynajup11ddOndPq8ympF5NY5IpA4YQg.JPEG%2F20260531_122452.jpg&type=sc960_832",
+"source": "http://blog.naver.com/ssdfgy/224308119769",
+"credit": "네이버 블로그 · ssdfgy",
+"license": ""
+}
+],
+"g3": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA1MDhfNzAg%2FMDAxNzc4MTk2NTQ0NDEz.2fhpS2beZumpEBRzmtxj3zpCJSF1sGDhgPd8I7Wvdxog.DFNLcW0p-9DS5aMHoRlUWNBUB-g-m4PNu6JjaTdDpNQg.JPEG%2FIMG%25A3%25DF7944.JPG&type=sc960_832",
+"source": "http://blog.naver.com/deangul7/224293588382",
+"credit": "네이버 블로그 · deangul7",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA4MDJfMTIz%2FMDAxNzg1NjYwNjM4MDEz.hbHTkD3L9cUe-MlQrLM5o6g4TYqo_k_ABGkhK79bJKkg.LUTx_SnQpJyzhnlz7htPKrH2FdXu5iaqdq_pRXdnia0g.JPEG%2FIMG%25A3%25DF0405.JPG&type=sc960_832",
+"source": "http://blog.naver.com/bbbbomm/224367723217",
+"credit": "네이버 블로그 · bbbbomm",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA1MDhfMTQ0%2FMDAxNzc4MTk2NTQ1MTMz.SnKOCoaJpK5lLsNZUzfFBU9VqOojywycJHmL7CCvkQog.WwnF3X4qxOlL8g71hdMH-4Vx1WlvQVThA7rviQnqwMog.JPEG%2FIMG%25A3%25DF7958.JPG&type=sc960_832",
+"source": "http://blog.naver.com/deangul7/224293588382",
+"credit": "네이버 블로그 · deangul7",
+"license": ""
+}
+],
+"harmay": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNDEyMjJfNTcg%2FMDAxNzM0Nzk5NTk1MjE1.WxreDE38Iu8SmynS3g-3RY0FlnXaz_JpUL4hSQSlAMwg.VZF1049hF8vIcLVfIifdYOWC7iQnWDRGHdRnlGIE8cMg.JPEG%2FIMG_5226.jpg&type=sc960_832",
+"source": "http://blog.naver.com/eugene251/223717578421",
+"credit": "네이버 블로그 · eugene251",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNDA1MTBfMjQx%2FMDAxNzE1MzE2ODQzMjcz.x2DEbI_ZrbCoPHT_5JWMGd1_taf1StKrWs1cnMSoInYg.Q9fnf1xuVs9xX4DKOFU0qdTEITspg0FDC5TjiVKsgR4g.JPEG%2FKakaoTalk_20240510_103747541_18.jpg&type=sc960_832",
+"source": "http://blog.naver.com/hzzu__u/223444127247",
+"credit": "네이버 블로그 · hzzu__u",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA1MTdfMTYx%2FMDAxNzQ3NDY5NjE1NDky.-2_sZxCp3-QWGZVR07bhwfpD9kPFNqDW032K7jHwS1sg.v-M0BOSa-RAdCS4gQzSmuukFLKygWFioe_JETLLFpZYg.PNG%2F%25BB%25F3%25C7%25CF%25C0%25CC_%25A3%25AD_10.png&type=sc960_832",
+"source": "http://blog.naver.com/travel_sunhee/223869723140",
+"credit": "네이버 블로그 · travel_sunhee",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA1MzBfMTk2%2FMDAxNzQ4NTc5NjAxMjEz.7ODSxHiPGQ3j6DnT-sUuEKc06WXw65HzYqRIgx_sjuMg.2jX7uLBeLe5TNgQmaFrjRZU8Sdm6ZR5rotmEnVnA1Wog.JPEG%2FIMG%25A3%25DF9528.jpg&type=sc960_832",
+"source": "http://blog.naver.com/travel_sunhee/223883239345",
+"credit": "네이버 블로그 · travel_sunhee",
+"license": ""
+}
+],
+"hotel": [
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA3MDlfMTQ1%2FMDAxNzgzNTc0NzAyNzk5.9zfxGqpTWWvc87lKcGXK6Tt15pQvn_RgJ9dTChy__Y0g.YG5QDNxy9b0zN1q1tWhjSRw5tDDT2Ku-G8m2fIdPvSog.PNG%2Fimage.png&type=sc960_832",
+"source": "http://blog.naver.com/tripmanwoo/224342284262",
+"credit": "네이버 블로그 · tripmanwoo",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA4MDJfNzQg%2FMDAxNzg1Njc1MTAzODY3.aB-rf7GchME_k1NOI-DGjZNMokhayBCUf36GAt2vBxkg.uBBGojXt6EamZq3pAF5Vu67akLgXuvtJ0oyEGrSfXGYg.PNG%2FScreenshot_2026-07-29_at_19.21.41.png&type=sc960_832",
+"source": "http://blog.naver.com/upark4000/224365989992",
+"credit": "네이버 블로그 · upark4000",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA1MzFfMjgx%2FMDAxNzQ4NzAwNDg2NTcz.f2XThwf8kQLOwHHciOGZr2XqMLIzqeZ2twnH8VHjuZ0g._TDJNF_rVf9kg8Yq-dqzOnCuSzQEeQ0DAaSey3bQ3kAg.JPEG%2FIMG%25A3%25DF4304.JPG&type=sc960_832",
+"source": "http://blog.naver.com/hi_d_d/223884452532",
+"credit": "네이버 블로그 · hi_d_d",
+"license": ""
+},
+{
+"path": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA0MThfMTg5%2FMDAxNzc2NDk1MjM1NjI0._ewa-nuvl4pKYDBxTBgDIoOfM5w8OsDIU5KvTJXJW_cg.sPxadyb_2-3L9IvxPvZGhlhLu70AgGelCo6H5IMmhEYg.JPEG%2F900%25A3%25DF20260317%25A3%25DF123957.jpg&type=sc960_832",
+"source": "http://blog.naver.com/capta_in/224256818648",
+"credit": "네이버 블로그 · capta_in",
+"license": ""
+}
+]
+};

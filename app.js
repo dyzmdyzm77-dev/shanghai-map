@@ -32,7 +32,7 @@ const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const catOf = id => CATEGORIES.find(c => c.id === id);
 const catIcon = c => svg(ICONS[c.icon]);
 const nameOf = p => p.ko || p.name;
-const photosOf = p => [p.photo, ...((typeof EXTRA_PHOTOS !== 'undefined' && EXTRA_PHOTOS[p.id]) || [])].filter(x => x && x.path);
+const photosOf = p => [p.photo, ...((typeof EXTRA_PHOTOS !== 'undefined' && EXTRA_PHOTOS[p.id]) || []), ...((typeof BLOG_PHOTOS !== 'undefined' && BLOG_PHOTOS[p.id]) || [])].filter(x => x && x.path);
 const licText = l => !l ? '' : /^(CC|Public|GFDL)/i.test(l) ? l : 'CC ' + l.replace('/', ' ').toUpperCase();
 const subOf = p => p.ko ? p.name : p.en;
 
@@ -214,6 +214,17 @@ function gallery(p){
   };
   return `<div class="gallery ${list.length > 1 ? 'multi' : ''}">${list.map(fig).join('')}</div>${list.length > 1 ? `<div class="gallery-count">사진 ${list.length}장 · 옆으로 넘겨 보세요</div>` : ''}`;
 }
+function morePhotos(p){
+  const ko = `상하이 ${nameOf(p)}`;
+  const insta = /instagram\.com/.test(p.source || '') ? p.source : null;
+  const links = [
+    ['네이버 이미지', `https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(ko)}`],
+    ['샤오훙수', `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(p.cn)}`],
+    ['구글 이미지', `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.cn + ' ' + (p.en || ''))}`],
+    insta && ['인스타그램', insta],
+  ].filter(Boolean);
+  return `<div class="more-photos"><span>사진 더 보기</span>${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+}
 function renderDetail(p){
   const c = catOf(p.cat), on = saved.has(p.id);
   $('#detailView').innerHTML = `
@@ -235,6 +246,7 @@ function renderDetail(p){
       <button class="action" type="button" data-act="copy"><i>${svg(UI.copy)}</i>주소 복사</button>
     </div>
     ${gallery(p)}
+    ${morePhotos(p)}
     ${p.status ? `<div class="warn">${esc(p.status)}</div>` : ''}
     <p class="desc">${esc(p.desc)}</p>
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
