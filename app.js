@@ -14,6 +14,7 @@ const ICONS = {
   coffee:'<path d="M4 8h13v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm13 1h2a3 3 0 0 1 0 6h-2M7 2v3m4-3v3m4-3v3"/>',
   food:'<path d="M5 3v6c0 4 6 4 6 0V3M8 3v18M20 3c-5 1-6 9 0 10V3Zm0 10v8"/>',
   camera:'<path d="M8 6l2-3h4l2 3h5v14H3V6h5Z"/><circle cx="12" cy="13" r="4"/>',
+  bed:'<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
 };
 const UI = {
   back:'<path d="M15 5l-7 7 7 7"/>',
@@ -156,14 +157,16 @@ function thumb(p){
 function renderList(items){
   const day = state.day != null ? TRIP[state.day] : null;
   $('#listTitle').textContent = day ? `${day.date} (${day.dow}) ${day.title}` : '상하이 취향 지도';
-  $('#count').textContent = `${items.length}곳`;
+  $('#count').textContent = `${new Set(items.filter(p => p.id !== 'hotel').map(p => p.id)).size}곳`;
   $('#dayMemo').hidden = !day; $('#dayMemo').textContent = day ? day.memo : '';
   if (day) {
     let n = 0;
     $('#list').innerHTML = day.stops.map(s => {
       const p = s.id && byId(s.id);
       if (!p) return `<li class="item free"><div class="time">${s.t}</div><div class="item-text"><h2>${esc(s.label)}</h2>${s.tip ? `<p>${esc(s.tip)}</p>` : ''}</div></li>`;
-      const c = catOf(p.cat); n++;
+      const c = catOf(p.cat);
+      if (p.id === 'hotel') return `<li class="item stay" data-id="${p.id}" style="--c:${c.color}"><div class="time">${s.t}</div><div class="item-text"><div class="item-meta"><span class="stay-ico">${catIcon(c)}</span><b>${esc(s.label || '숙소')}</b></div><h2>${esc(nameOf(p))}</h2>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}</div></li>`;
+      n++;
       return `<li class="item ${state.selected === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
         <div class="time">${s.t}</div>
         <div class="item-text">
@@ -354,12 +357,13 @@ function highlightMarkers(){
 }
 function showMarkers(items){
   const ids = new Set(items.map(p => p.id));
-  const order = state.day != null ? TRIP[state.day].stops.filter(s => s.id).map(s => s.id) : null;
+  const order = state.day != null ? TRIP[state.day].stops.filter(s => s.id && s.id !== 'hotel').map(s => s.id) : null;
   for (const [id, m] of markers) {
     const el = m.getElement();
     el.style.display = ids.has(id) || id === state.selected ? '' : 'none';
     const n = order ? order.indexOf(id) : -1;
     el.querySelector('.pin-dot').innerHTML = n >= 0 ? `<b>${n + 1}</b>` : catIcon(catOf(byId(id).cat));
+    el.classList.toggle('pin-stay', id === 'hotel');
   }
   drawRoute(order ? items.filter(p => p.lat) : []);
 }
@@ -374,7 +378,16 @@ map.on('zoom', updateZoomClass); updateZoomClass();
 map.on('click', () => { if (isMobile()) setSnap('peek'); });
 map.on('dragstart', () => { if (isMobile() && snap === 'half') setSnap('peek'); });
 
+// 출처 표시는 라이선스상 필요해서 지우지 않고 ⓘ 아이콘으로 접어 둔다.
+function collapseAttribution(){
+  document.querySelectorAll('.maplibregl-ctrl-attrib').forEach(el => {
+    el.classList.remove('maplibregl-compact-show');
+    el.removeAttribute('open');
+  });
+}
+map.on('styledata', collapseAttribution);
 map.on('load', () => {
+  collapseAttribution();
   localizeLabels();
   map.addSource('route', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
   map.addLayer({ id:'route', type:'line', source:'route', layout:{ 'line-cap':'round', 'line-join':'round' },

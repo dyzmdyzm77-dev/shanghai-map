@@ -152,3 +152,11 @@ select.chip.on{background-color:var(--brand);color:#fff;background-image:url("da
 .item.free{cursor:default;background:#fafbfa}
 .item.free h2{font-size:14px;font-weight:500;color:#444}
 .item.free .time{color:var(--muted)}
+
+.item.stay{background:#f3f6fb}
+.item.stay .item-meta b{color:var(--c)}
+.stay-ico svg{width:14px;height:14px;color:var(--c);vertical-align:-2px}
+.pin.pin-stay .pin-dot{border-radius:8px;width:30px;height:30px}
+
+.maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) .maplibregl-ctrl-attrib-inner{display:none}
+.maplibregl-ctrl-attrib.maplibregl-compact{min-height:24px;opacity:.7}

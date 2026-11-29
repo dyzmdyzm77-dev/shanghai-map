@@ -4,7 +4,8 @@ const CATEGORIES = [
 {id:'building',name:'건축·거리',color:'#a97c43',icon:'building'},
 {id:'cafe',name:'카페',color:'#a16a88',icon:'coffee'},
 {id:'food',name:'음식점',color:'#cb694d',icon:'food'},
-{id:'other',name:'기타',color:'#71856b',icon:'camera'}
+{id:'other',name:'기타',color:'#71856b',icon:'camera'},
+{id:'stay',name:'숙소',color:'#2f5d9e',icon:'bed'}
 ];
 const PLACES = [
 {id:'moca',photo:{"path":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/%E4%B8%8A%E6%B5%B7%E5%BD%93%E4%BB%A3%E8%89%BA%E6%9C%AF%E9%A6%86_-_panoramio.jpg/960px-%E4%B8%8A%E6%B5%B7%E5%BD%93%E4%BB%A3%E8%89%BA%E6%9C%AF%E9%A6%86_-_panoramio.jpg","source":"https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%BD%93%E4%BB%A3%E8%89%BA%E6%9C%AF%E9%A6%86_-_panoramio.jpg","credit":"helkonig · 이전 인민공원 건물","license":"by/3.0"},name:'상해현대미술관',en:'MoCA Shanghai',cn:'上海当代艺术馆',cat:'art',area:'인민광장·난징동루',address:'南京西路231号 人民公园内（기존 주소）',lat:31.2332874,lng:121.4682058,desc:'공원 속 현대미술관 · 이전으로 임시 휴관',note:'공식 홈페이지에서 이전 및 공간 개선에 따른 임시 휴관을 안내하고 있습니다. 재개관 날짜와 새 주소는 공식 채널에서 확인하세요. 지도는 기존 인민공원 위치입니다.',status:'임시 휴관',source:'https://www.instagram.com/mocashanghai/',verify:'https://www.mocashanghai.org/',precision:'기존 건물 위치'},
@@ -30,6 +31,7 @@ const PLACES = [
 {id:'g3',photo:{"path":"https://blogthumb.pstatic.net/MjAyNjExMTZfMSAg/MDAxNzk0NzYxMTU1NzU1.x8BOFAVsMnUvFPu-UKEzZUrw8ngqcZ4YJmp47_FTDiAg.tt8L9BmGL2-nvaiJuPUzVVuSG_Kc8yWeKwLT9PFx-68g.PNG/00_%B4%EB%C7%A5%BD%E6%B3%D7%C0%CF_C-18.png?type=w2","source":"https://m.blog.naver.com/yyybinu/224478449601","credit":"네이버 블로그 · yyybinu"},name:'G3 STUDIO',ko:'지쓰리 스튜디오',en:'G3 STUDIO · Jiashan Road',cn:'G3-STUDIO',cat:'other',area:'자산로·헝푸',address:'徐汇区嘉善路142号',lat:31.2107575221,lng:121.4590126276,gcj:true,desc:'포토부스 · 자산로로 옮긴 새 주소',note:'보내주신 2026년 11월 16일 후기는 자산로 142호로 이전했다고 안내합니다. 옌핑루의 과거 매장과 구분했습니다. 원본 고덕지도 링크에서 이 지점을 확인할 수 있습니다.',status:'이전 주소 반영',source:'https://blog.naver.com/yyybinu/224478449601',amap:'https://surl.amap.com/1BQwSKQx1e3cu',verify:'https://surl.amap.com/1BQwSKQx1e3cu',precision:'원본 고덕지도 위치'},
 {id:'library',photo:{"path":"https://english.shanghai.gov.cn/cmsres/dd/dd622da77a1741b9bfc7d3e2ea21556d/0b0a63b1fb37d784d37256296811004c.jpg","source":"https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/b8ee587b549e44b898e1c972264ec0d1.html","credit":"VCG · 상하이시 공식 안내"},name:'쉬자후이 도서관',en:'Zikawei Library',cn:'徐家汇书院',cat:'other',area:'쉬자후이',address:'徐汇区漕溪北路158号',lat:31.1924956,lng:121.4325166,desc:'책과 빛이 쌓이는 공간, 쉬자후이 서원',note:'현대식 徐家汇书院 / Zikawei Library를 담았습니다. 인근의 역사 도서관 徐家汇藏书楼와는 별도 시설입니다. 입장과 예약 안내는 방문 전 확인하세요.',source:'https://blog.naver.com/mzbestmenu/224160813258',verify:'https://english.shanghai.gov.cn/en-BookstoresLibraries/20231221/b8ee587b549e44b898e1c972264ec0d1.html',precision:'건물 위치'},
 {id:'harmay',photo:{"path":"https://english.shanghai.gov.cn/cmsres/c1/c14d82298af845dab8ee418857685a83/5da4d68d01ffe899b5ada7355657e44a.png","source":"https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20250605/fc354fd4cdf2483593aaf26ffbc1e680.html","credit":"쉬후이구 문화관광국"},name:'HARMAY',ko:'하메이',en:'HARMAY · Wukang / Anfu',cn:'HARMAY 話梅（武康路店）',cat:'other',area:'우캉루·안푸루',address:'徐汇区武康路55号（安福路路口）',lat:31.2152495,lng:121.4360695,desc:'화장품과 향수',source:'https://www.harmay.com/',verify:'https://localshanghai.com/where-to-buy-chinese-makeup-shanghai/',precision:'OSM 매장 위치'},
+{id:'hotel',name:'상하이 시티호텔',en:'City Hotel Shanghai',cn:'上海城市酒店',cat:'stay',area:'숙소',address:'黄浦区陕西南路5-7号',lat:31.2226,lng:121.4597,approx:true,desc:'숙소 · 체크인 14:00 / 체크아웃 12:00',note:'Trip.com 숙소 정보 기준: 체크인 14:00 이후, 체크아웃 12:00 이전, 프런트 24시간, 짐 보관 무료. 택시 기사에게 중국어 이름과 주소를 보여주세요.',source:'https://ae.trip.com/hotels/shanghai-hotel-detail-375568/city-hotel',verify:'https://ae.trip.com/hotels/shanghai-hotel-detail-375568/city-hotel',precision:'주소 기준 대략 위치'},
 {id:'yuyuan',name:'예원',en:'Yu Garden',cn:'豫园',cat:'building',area:'예원·라오시먼',address:'黄浦区安仁街218号',lat:31.2272,lng:121.4921,approx:true,desc:'명나라 정원과 옛 상하이 거리',note:'여러 여행 안내에 따르면 화–일 09:00–16:30, 마지막 입장 16:00, 월요일 휴관(일부 공휴일 제외)입니다. 표는 당일만 유효합니다. 방문 전 공식 채널에서 운영 시간을 확인하세요.',source:'https://www.trip.com/guide/attraction/yu-garden-tickets.html',verify:'https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html',precision:'정원 주변 대략 위치'},
 {id:'xintiandi',name:'신톈디',en:'Xintiandi',cn:'新天地',cat:'building',area:'신톈디',address:'黄浦区太仓路181弄',lat:31.2195,lng:121.4740,approx:true,desc:'스쿠먼 건물을 고친 저녁 산책 거리',note:'스쿠먼 골목을 식당·카페·상점으로 바꾼 거리입니다. 숙소(상하이 시티호텔)에서 택시로 5분 안팎입니다.',source:'https://www.xintiandi.com/',verify:'https://www.xintiandi.com/',precision:'거리 중심 대략 위치'},
 ];
@@ -38,16 +40,18 @@ const TRIP = [
 {date:'12/6',dow:'일',title:'도착 · 징안·난징동루',memo:'09:05 출발 → 10:05 푸둥공항(PVG) 도착. 숙소 상하이 시티호텔(上海城市酒店, 黄浦区 陕西南路5-7号 · 체크인 14:00 / 체크아웃 12:00) 근처라 오후는 걸어서 다녀요.',stops:[
   {t:'10:05',label:'푸둥공항(PVG) 도착 · 입국심사',tip:'입국·짐 찾기 약 1시간'},
   {t:'11:15',label:'공항 → 숙소 이동',tip:'택시(디디) 약 50–60분. 기사에게 "上海城市酒店 陕西南路5-7号" 보여주기'},
-  {t:'12:30',label:'상하이 시티호텔 · 짐 맡기기',tip:'체크인은 14:00부터. 프런트 24시간 운영, 짐 보관 무료'},
+  {t:'12:30',id:'hotel',label:'숙소 도착',tip:'짐만 먼저 맡기기. 체크인은 14:00부터, 짐 보관 무료'},
   {t:'13:00',id:'zhang',tip:'숙소에서 걸어서 10분. 근처에서 점심'},
   {t:'14:30',id:'prada',tip:'롱자이까지 걸어서 10분. 일요일이라 대기 가능'},
   {t:'15:45',id:'spot',tip:'창가 자리에서 쉬어 가기'},
-  {t:'16:45',label:'숙소 체크인 · 휴식',tip:'새벽 비행 후 1시간 쉬기'},
+  {t:'16:45',id:'hotel',label:'숙소 체크인',tip:'걸어서 복귀. 새벽 비행 후 1시간 쉬기'},
   {t:'17:45',id:'hen',tip:'지하철 2호선 난징시루→난징동루. 제1백화점 B관 6층. 유람선 때문에 조금 이르게'},
   {t:'19:00',label:'스류푸 부두로 이동',tip:'난징동루→와이탄 따라 남쪽으로 걸어서 20분 또는 택시 10분. 十六铺码头 2번 부두(中山东二路551号)'},
   {t:'19:30',label:'황푸강 야간 유람선 (약 50–60분)',tip:'야간 운항 대략 18:30–21:30, 20–30분 간격. 12월 비수기 요금 약 ¥115–120. 날씨·물때로 바뀔 수 있어 Trip.com이나 위챗 미니프로그램 浦江游览에서 전날 예매·시간 확인'},
-  {t:'20:45',label:'와이탄 야경 산책',tip:'배에서 내려 와이탄 북쪽으로 걷기. 조명은 보통 22시쯤 꺼져요'}]},
+  {t:'20:45',label:'와이탄 야경 산책',tip:'배에서 내려 와이탄 북쪽으로 걷기. 조명은 보통 22시쯤 꺼져요'},
+  {t:'22:00',id:'hotel',label:'숙소 복귀',tip:'난징동루역→지하철 2호선, 또는 택시 15분'}]},
 {date:'12/7',dow:'월',title:'쉬자후이·우캉루',memo:'평일이라 우캉루가 덜 붐벼요. 숍들은 대개 11시 전후에 열어요.',stops:[
+  {t:'09:30',id:'hotel',label:'숙소 출발',tip:'택시로 쉬자후이 20분'},
   {t:'10:00',id:'library',tip:'개관 시간은 전날 한 번 확인'},
   {t:'11:30',id:'mao',tip:'12시 전에 들어가야 대기가 짧아요'},
   {t:'13:00',label:'택시로 우캉루 이동 (10분)'},
@@ -56,17 +60,20 @@ const TRIP = [
   {t:'14:45',id:'deep',tip:'빈티지 식기 · 포장 요청'},
   {t:'15:30',id:'lolo',tip:'빈티지 의류'},
   {t:'16:30',id:'harmay',tip:'화장품·향수 쇼핑'},
-  {t:'18:30',id:'sichuan',tip:'바질 칵테일 꼭 주문'}]},
+  {t:'18:30',id:'sichuan',tip:'바질 칵테일 꼭 주문'},
+  {t:'20:30',id:'hotel',label:'숙소 복귀',tip:'택시 15분'}]},
 {date:'12/8',dow:'화',title:'징안·자산로·창닝·홍차오',memo:'동쪽에서 서쪽으로 이동하는 날. 구간마다 택시 10–20분.',stops:[
+  {t:'10:30',id:'hotel',label:'숙소 출발',tip:'택시로 옌핑루 15분'},
   {t:'11:00',id:'zamani',tip:'옌핑루 425호 2동 4층. 간판이 잘 안 보여요'},
   {t:'12:00',id:'label',tip:'쥐루루 796호'},
   {t:'13:15',id:'xiao',tip:'점심으로 홍소육'},
   {t:'14:30',id:'g3',tip:'같은 거리의 포토부스'},
   {t:'15:30',id:'columbia',tip:'옛 수영장과 역사 건물'},
   {t:'16:45',id:'maison',tip:'빌라 숍 구경'},
-  {t:'18:30',id:'hong',tip:'홍차오까지 택시 25분. 매운 정도 조절 가능'}]},
+  {t:'18:30',id:'hong',tip:'홍차오까지 택시 25분. 매운 정도 조절 가능'},
+  {t:'20:30',id:'hotel',label:'숙소 복귀',tip:'택시 30분'}]},
 {date:'12/9',dow:'수',title:'마지막 날 · 홍커우·와이탄·예원·푸둥·신톈디',memo:'귀국편은 12/10(목) 02:15 푸둥공항 출발 → 04:55 인천 도착. 사실상 9일 밤 비행기라 하루를 꽉 채워 써요. 23:15까지 공항 도착.',stops:[
-  {t:'09:30',label:'체크아웃 · 짐 맡기기',tip:'체크아웃 마감은 12:00이지만 일정 때문에 일찍. 짐 보관 무료, 밤에 찾으러 온다고 말하기'},
+  {t:'09:30',id:'hotel',label:'체크아웃 · 숙소 출발',tip:'체크아웃 마감은 12:00이지만 일정 때문에 일찍. 짐 보관 무료, 밤에 찾으러 온다고 말하기'},
   {t:'10:00',id:'lao',tip:'택시 20분. 건물 산책 위주라 이른 시간도 괜찮아요(상점은 10–11시 오픈)'},
   {t:'11:15',id:'ram',tip:'택시 10분. 11:00 개관'},
   {t:'12:45',id:'yuyuan',tip:'택시 10분. 마지막 입장 16:00. 정원 1시간 + 주변 옛 거리'},
@@ -74,6 +81,6 @@ const TRIP = [
   {t:'16:00',label:'루자쭈이 강변 산책 · 상하이타워 전망대(선택)',tip:'해 질 무렵 강 건너 와이탄이 잘 보여요'},
   {t:'18:00',id:'xintiandi',tip:'택시 20분. 저녁 먹고 마지막 산책·쇼핑. 숙소에서 5분 거리'},
   {t:'20:00',label:'발마사지 · 휴식 (선택)',tip:'새벽 비행 전 몸 풀기'},
-  {t:'21:30',label:'숙소에서 짐 찾고 푸둥공항으로',tip:'택시 50–60분. 자기부상열차는 밤에 일찍 끊겨요'},
+  {t:'21:30',id:'hotel',label:'숙소 복귀 · 짐 찾기',tip:'신톈디에서 택시 5분. 짐 찾아 바로 푸둥공항으로(택시 50–60분, 자기부상열차는 밤에 일찍 끊겨요)'},
   {t:'22:30',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
 ];
