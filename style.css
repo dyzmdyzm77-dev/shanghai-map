@@ -57,14 +57,13 @@ select.chip.on{background-color:var(--brand);color:#fff;background-image:url("da
 .me-dot{width:16px;height:16px;border-radius:50%;background:#2f7cf6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,124,246,.2),0 1px 3px rgba(0,0,0,.3)}
 
 /* ── Bottom sheet (mobile) ── */
-.sheet{position:fixed;z-index:30;left:0;right:0;top:0;height:100dvh;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -2px 14px rgba(0,0,0,.14);display:flex;flex-direction:column;transform:translateY(calc(100dvh - var(--sheet-visible)));transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform;touch-action:none}
+.sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;height:var(--sheet-visible);background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -2px 14px rgba(0,0,0,.14);display:flex;flex-direction:column;transition:height .28s cubic-bezier(.2,.8,.2,1)}
 .sheet.dragging{transition:none}
-.sheet.full{border-radius:0;touch-action:pan-y}
 .grip{flex:none;height:22px;display:grid;place-items:center;cursor:grab;touch-action:none}
 .grip i{width:36px;height:4px;border-radius:2px;background:#d3d7d3}
 .sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(var(--safe-b) + 24px)}
-.sheet:not(.full) .sheet-body{overflow-y:hidden}
 
+.list-head,.day-memo,.detail-top,.detail-head{touch-action:none}
 .list-head{display:flex;align-items:baseline;justify-content:space-between;padding:2px 18px 10px;border-bottom:1px solid var(--line)}
 .list-head h1{font-size:18px;margin:0;letter-spacing:-.4px}
 .list-head span{font-size:13px;color:var(--muted)}
@@ -129,9 +128,8 @@ select.chip.on{background-color:var(--brand);color:#fff;background-image:url("da
   .chips{flex-wrap:wrap;overflow:visible;margin:10px 0 0;padding:0 0 12px}
   .chip{box-shadow:none;border:1px solid var(--line)}
   .chip[aria-pressed="true"],select.chip.on{border-color:var(--brand)}
-  .sheet{top:var(--top-h);bottom:0;height:auto;width:var(--panel);right:auto;transform:none!important;border-radius:0;box-shadow:none;border-right:1px solid var(--line);border-top:1px solid var(--line);touch-action:auto;transition:none}
+  .sheet{top:var(--top-h);bottom:0;height:auto!important;width:var(--panel);right:auto;transform:none!important;border-radius:0;box-shadow:none;border-right:1px solid var(--line);border-top:1px solid var(--line);touch-action:auto;transition:none}
   .grip{display:none}
-  .sheet .sheet-body,.sheet:not(.full) .sheet-body{overflow-y:auto}
   .list-head{padding-top:14px}
   .fabs{bottom:36px;right:16px}
   .maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{bottom:0}

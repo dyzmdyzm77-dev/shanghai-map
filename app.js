@@ -68,12 +68,16 @@ let toastTimer;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2000); }
 
 /* ───────────── Bottom sheet ───────────── */
+// 두 단계만: peek(살짝) / half(화면 절반). 시트 안의 목록은 스크롤되고,
+// 끌어서 높이 조절은 손잡이·제목 부분에서만 한다.
 const sheet = $('#sheet'), body = $('#sheetBody'), root = document.documentElement;
-let snap = 'half';
+let snap = 'peek';
+const DRAG_ZONE = '.grip, .list-head, .day-memo, .detail-top, .detail-head';
 function snapHeights(){
   const vh = window.innerHeight;
-  const top = $('#topbar').getBoundingClientRect().bottom;
-  return { peek: 96, half: Math.round(vh * .46), full: vh - top + 4 };
+  const detail = !$('#detailView').hidden;
+  const peek = detail ? Math.min(300, Math.round(vh * .4)) : 110;
+  return { peek, half: Math.max(peek, Math.round(vh * .5)) };
 }
 function setVisible(px, animate = true){
   sheet.classList.toggle('dragging', !animate);
@@ -82,60 +86,40 @@ function setVisible(px, animate = true){
 function setSnap(name){
   if (!isMobile()) { setVisible(0); return; }
   snap = name;
-  const h = snapHeights();
-  sheet.classList.toggle('full', name === 'full');
-  $('#fabs').classList.toggle('hide', name === 'full');
-  setVisible(h[name]);
-  if (name !== 'full') body.scrollTop = 0;
+  setVisible(snapHeights()[name]);
 }
-// Drag handling: grip always drags; the body drags unless it is full and scrolled.
 (() => {
-  let startY = 0, startH = 0, lastY = 0, lastT = 0, vel = 0, active = false, decided = false;
+  let startY = 0, startH = 0, lastY = 0, lastT = 0, vel = 0, active = false, dragging = false;
   sheet.addEventListener('pointerdown', e => {
-    if (!isMobile() || e.button > 0) return;
-    if (e.target.closest('button, a, input, select') && !e.target.closest('.grip')) { active = 'maybe'; }
-    else active = true;
-    decided = false;
+    if (!isMobile() || e.button > 0 || !e.target.closest(DRAG_ZONE)) return;
+    active = true; dragging = false;
     startY = lastY = e.clientY; lastT = e.timeStamp; vel = 0;
     startH = snapHeights()[snap];
   });
   window.addEventListener('pointermove', e => {
     if (!active) return;
     const dy = e.clientY - startY;
-    if (!decided) {
-      if (Math.abs(dy) < 8) return;
-      decided = true;
-      const onGrip = e.target.closest?.('.grip');
-      if (snap === 'full' && !onGrip && (body.scrollTop > 0 || dy < 0)) { active = false; return; }
-      active = true;
-      try { sheet.setPointerCapture(e.pointerId); } catch {}
-    }
+    if (!dragging) { if (Math.abs(dy) < 6) return; dragging = true; }
     const h = snapHeights();
-    const next = Math.max(h.peek - 30, Math.min(h.full, startH - dy));
-    setVisible(next, false);
+    setVisible(Math.max(h.peek - 40, Math.min(h.half + 20, startH - dy)), false);
     const dt = e.timeStamp - lastT; if (dt > 0) vel = (e.clientY - lastY) / dt;
     lastY = e.clientY; lastT = e.timeStamp;
   });
   const end = () => {
     if (!active) return;
-    const wasDrag = decided && active === true;
     active = false;
-    if (!wasDrag) return;
-    sheet.classList.remove('dragging');
+    if (!dragging) return;
     const h = snapHeights();
     const cur = parseFloat(getComputedStyle(root).getPropertyValue('--sheet-visible'));
-    let target;
-    if (vel < -0.5) target = cur > h.half ? 'full' : 'half';
-    else if (vel > 0.5) target = cur < h.half ? 'peek' : 'half';
-    else target = ['peek','half','full'].reduce((a, b) => Math.abs(h[b] - cur) < Math.abs(h[a] - cur) ? b : a);
+    const target = vel < -0.3 ? 'half' : vel > 0.3 ? 'peek' : (cur - h.peek < h.half - cur ? 'peek' : 'half');
     setSnap(target);
-    suppressClick = true; setTimeout(() => suppressClick = false, 50);
+    suppressClick = true; setTimeout(() => suppressClick = false, 60);
   };
   window.addEventListener('pointerup', end);
   window.addEventListener('pointercancel', end);
 })();
 let suppressClick = false;
-$('#grip').addEventListener('click', () => setSnap(snap === 'peek' ? 'half' : snap === 'half' ? 'full' : 'half'));
+$('#grip').addEventListener('click', () => setSnap(snap === 'peek' ? 'half' : 'peek'));
 
 /* ───────────── Chips ───────────── */
 function renderChips(){
@@ -265,7 +249,7 @@ function select(id, { push = true, fly = true } = {}){
   $('#listView').hidden = true; $('#detailView').hidden = false; body.scrollTop = 0;
   sheet.setAttribute('aria-label', nameOf(p));
   if (push) history.pushState({ place: id }, '', '#' + id);
-  if (isMobile()) setSnap('half');
+  if (isMobile()) setSnap('peek');
   highlightMarkers();
   if (fly && p.lat) flyToPlace(p);
 }
@@ -276,6 +260,7 @@ function deselect(){
   if (location.hash) history.replaceState(null, '', location.pathname);
   highlightMarkers();
   renderList(filtered());
+  setSnap(snap);
 }
 window.addEventListener('popstate', e => {
   const id = e.state?.place || decodeURIComponent(location.hash.slice(1));
@@ -386,7 +371,8 @@ function drawRoute(stops){
 let pendingRoute = [];
 const updateZoomClass = () => $('#map').classList.toggle('map-far', map.getZoom() < 13.3);
 map.on('zoom', updateZoomClass); updateZoomClass();
-map.on('click', () => { if (isMobile() && state.selected == null) setSnap('peek'); });
+map.on('click', () => { if (isMobile()) setSnap('peek'); });
+map.on('dragstart', () => { if (isMobile() && snap === 'half') setSnap('peek'); });
 
 map.on('load', () => {
   localizeLabels();
@@ -421,7 +407,7 @@ function update(fit = false){
 
 function layout(){
   root.style.setProperty('--top-h', $('#topbar').offsetHeight + 'px');
-  setSnap(isMobile() ? snap : 'half');
+  setSnap(isMobile() ? snap : 'peek');
 }
 window.addEventListener('resize', layout);
 mobileQuery.addEventListener('change', layout);
