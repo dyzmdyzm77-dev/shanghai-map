@@ -87,6 +87,9 @@ const TRIP = [
 
 // 추가 사진 (Wikimedia Commons 자유 라이선스). 상세 화면에서 좌우로 넘겨 봄.
 const EXTRA_PHOTOS = {
+"prada": [
+{"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/186_North_Shanxi_Rd._Shanghai.JPG/960px-186_North_Shanxi_Rd._Shanghai.JPG", "source": "https://commons.wikimedia.org/wiki/File:186_North_Shanxi_Rd._Shanghai.JPG", "credit": "Livelikerw · 복원 전 외관", "license": "CC BY-SA 4.0"}
+],
 "ram": [
 {
 "path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/RAM_building.jpg/960px-RAM_building.jpg",
