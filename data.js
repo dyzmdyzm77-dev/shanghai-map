@@ -39,7 +39,7 @@ const PLACES = [
 {id:'louis',name:'루이비통 루이호',en:'Louis Vuitton The Louis',cn:'路易号',cat:'building',area:'징안·난징시루',address:'静安区南京西路 兴业太古汇',lat:31.2305,lng:121.4602,approx:true,desc:'거대한 배 모양의 루이비통 공간',note:'흥업태고휘 앞 배 모양 건물. 전시·카페·매장이 있고 예약이 필요할 수 있어요.',source:'https://www.louisvuitton.cn/',verify:'https://www.louisvuitton.cn/',precision:'대략 위치'},
 {id:'hedong',name:'허동구거',en:'Ho Tung Mansion',cn:'何东旧居',cat:'building',area:'징안·난징시루',address:'静安区陕西北路457号',lat:31.2335,lng:121.4560,approx:true,desc:'후데크가 설계한 1928년 르네상스풍 저택',note:'우수 역사 건축물. 현재 문화 단지로 쓰여 외관 위주로 보세요.',source:'https://nz.trip.com/moments/poi-shaanxi-north-road-10520112',verify:'https://nz.trip.com/moments/poi-shaanxi-north-road-10520112',precision:'대략 위치'},
 {id:'trees',name:'1000 트리',en:'1000 Trees',cn:'天安千树',cat:'building',area:'징안·옌핑루',address:'普陀区莫干山路600弄',lat:31.2478,lng:121.4511,approx:true,desc:'나무 기둥 1000개가 솟은 헤더윅 건물',note:'쑤저우허 옆 쇼핑몰. M50 예술 단지와 붙어 있어요.',source:'https://www.heatherwick.com/projects/buildings/1000-trees/',verify:'https://www.heatherwick.com/projects/buildings/1000-trees/',precision:'대략 위치'},
-{id:'goryeo',name:'평양 고려관',en:'Pyongyang Goryeo',cn:'平壤高丽馆',cat:'food',area:'푸둥·루자쭈이',address:'浦东新区松林路357号 通茂大酒店1楼',lat:31.2290,lng:121.5240,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'저녁 7시쯤 노래·무용 공연. 정보가 오래됐을 수 있어 대众点评에서 영업 확인 필요. 구베이점(古北路1088号 2楼)도 있음.',source:'https://gs.ctrip.com/html5/you/travels/2/4035818.html',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
+{id:'goryeo',name:'평양 고려관 (구베이점)',en:'Pyongyang Goryeo Gubei',cn:'平壤高丽馆 古北路店',cat:'food',area:'창닝·구베이',address:'长宁区古北路1088号2楼(近黄金城道)',lat:31.2005,lng:121.4045,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'저녁 7시쯤 노래·무용 공연. 정보가 오래됐을 수 있어 大众点评에서 영업 확인 필요. 푸둥점(松林路357号 通茂大酒店1楼)도 있음.',source:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
 ];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
@@ -69,32 +69,32 @@ const TRIP = [
   {t:'20:15',id:'louis',tip:'택시 15분. 밤 조명 켜진 배 모양 건물'},
   {t:'20:45',id:'hedong',tip:'걸어서 5분. 외관만 보기'},
   {t:'21:00',id:'hotel',label:'숙소 복귀',tip:'택시 7분 또는 걸어서 20분'}]},
-{date:'12/8',dow:'화',title:'창닝 → 징안 → 신톈디',memo:'서쪽(창닝)부터 돌고 저녁에 숙소 근처 신톈디로 돌아와요. 훠궈는 점심으로, 홍소육은 저녁으로 바꿨어요.',stops:[
+{date:'12/8',dow:'화',title:'징안 → 창닝 · 고려관 저녁',memo:'동쪽(징안)에서 시작해 서쪽(창닝)으로 이동하고, 저녁은 근처 구베이의 고려관에서 공연과 함께 먹어요.',stops:[
   {t:'10:30',id:'hotel',label:'느긋하게 출발',tip:'택시 10분'},
   {t:'11:00',id:'label',tip:'쥐루루 796호'},
-  {t:'12:00',id:'zamani',tip:'택시 7분. 옌핑루 425호 2동 4층, 간판이 잘 안 보여요'},
-  {t:'13:00',id:'hong',tip:'택시 12분. 훠궈 점심, 매운 정도 조절 가능'},
-  {t:'14:30',id:'columbia',tip:'걸어서 10분'},
-  {t:'15:15',id:'maison',tip:'걸어서 5분. 빌라 숍 구경'},
-  {t:'16:15',id:'spot',tip:'택시 15분. 커피·디저트로 쉬기'},
-  {t:'18:00',id:'xintiandi',tip:'택시 10분. 저녁 산책'},
-  {t:'18:45',id:'g3',tip:'택시 7분. 기념 포토부스'},
-  {t:'19:15',id:'xiao',tip:'같은 거리. 홍소육 저녁'},
-  {t:'20:45',id:'hotel',label:'숙소 복귀',tip:'택시 7분'}]},
-{date:'12/9',dow:'수',title:'마지막 날 · 와이탄·푸둥·예원',memo:'귀국편은 12/10(목) 02:15 푸둥공항 출발 → 04:55 인천 도착. 23:15까지 공항 도착. 저녁 고려관이 공항 가는 길(푸둥)이라 동선이 깔끔해요.',stops:[
+  {t:'11:45',id:'spot',tip:'택시 7분. 커피와 가벼운 브런치'},
+  {t:'12:45',id:'zamani',tip:'택시 5분. 옌핑루 425호 2동 4층, 간판이 잘 안 보여요'},
+  {t:'13:45',id:'hong',tip:'택시 12분. 훠궈 점심, 매운 정도 조절 가능'},
+  {t:'15:15',id:'columbia',tip:'걸어서 10분'},
+  {t:'16:00',id:'maison',tip:'걸어서 5분. 빌라 숍 구경'},
+  {t:'17:00',label:'근처 카페에서 쉬기',tip:'저녁 전 1시간 여유'},
+  {t:'18:30',id:'goryeo',tip:'택시 10분. 19시쯤 공연. 영업 여부 미리 확인'},
+  {t:'20:30',id:'hotel',label:'숙소 복귀',tip:'택시 20–25분'}]},
+{date:'12/9',dow:'수',title:'마지막 날 · 와이탄·푸둥·예원',memo:'귀국편은 12/10(목) 02:15 푸둥공항 출발 → 04:55 인천 도착. 23:15까지 공항 도착. 저녁은 숙소 근처(신톈디)라 짐 찾고 바로 공항으로 가요.',stops:[
   {t:'10:00',id:'hotel',label:'체크아웃 · 짐 맡기기',tip:'체크아웃 마감 12:00. 짐 보관 무료, 저녁에 찾으러 온다고 말하기'},
   {t:'10:30',id:'trees',tip:'택시 15분. 몰 10:00 오픈'},
   {t:'11:30',id:'ram',tip:'택시 10분. 11:00 개관'},
   {t:'12:30',id:'fosun',tip:'와이탄 따라 걸어서 15분. 정각에 커튼 회전'},
   {t:'13:30',id:'dim',tip:'택시로 강 건너 15분. 딤섬 점심 + 루자쭈이 강변'},
   {t:'14:45',id:'yuyuan',tip:'택시 15분. 마지막 입장 16:00'},
-  {t:'16:15',label:'예원 근처 찻집에서 쉬기',tip:'일몰 16:55 전후'},
-  {t:'17:00',id:'stage',tip:'택시 15분. 와이탄·루자쭈이 야경'},
-  {t:'18:15',id:'lao',tip:'걸어서 10분. 콘크리트 회랑 밤 산책'},
-  {t:'19:00',id:'hotel',label:'숙소에서 짐 찾기',tip:'택시 20분'},
-  {t:'19:45',id:'goryeo',tip:'택시 25분. 영업 여부 미리 확인, 공연 시간 확인'},
-  {t:'21:30',label:'공항 이동',tip:'택시 40분'},
-  {t:'22:15',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
+  {t:'16:30',id:'stage',tip:'택시 15분. 일몰 16:55 → 야경까지'},
+  {t:'17:45',id:'lao',tip:'걸어서 10분. 콘크리트 회랑 밤 산책'},
+  {t:'18:30',id:'xintiandi',tip:'택시 20분. 저녁 산책'},
+  {t:'19:00',id:'g3',tip:'택시 7분. 마지막 기념 포토부스'},
+  {t:'19:30',id:'xiao',tip:'같은 거리. 홍소육 저녁'},
+  {t:'20:45',id:'hotel',label:'숙소에서 짐 찾기',tip:'택시 7분. 바로 공항으로'},
+  {t:'21:00',label:'공항 이동',tip:'택시 50–60분'},
+  {t:'22:00',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
 ];
 
 // 추가 사진 (Wikimedia Commons 자유 라이선스). 상세 화면에서 좌우로 넘겨 봄.
