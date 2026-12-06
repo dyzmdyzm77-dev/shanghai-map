@@ -39,7 +39,7 @@ const PLACES = [
 {id:'louis',name:'루이비통 루이호',en:'Louis Vuitton The Louis',cn:'路易号',cat:'building',area:'징안·난징시루',address:'静安区南京西路 兴业太古汇',lat:31.2305,lng:121.4602,approx:true,desc:'거대한 배 모양의 루이비통 공간',note:'흥업태고휘 앞 배 모양 건물. 전시·카페·매장이 있고 예약이 필요할 수 있어요.',source:'https://www.louisvuitton.cn/',verify:'https://www.louisvuitton.cn/',precision:'대략 위치'},
 {id:'hedong',name:'허동구거',en:'Ho Tung Mansion',cn:'何东旧居',cat:'building',area:'징안·난징시루',address:'静安区陕西北路457号',lat:31.2335,lng:121.4560,approx:true,desc:'후데크가 설계한 1928년 르네상스풍 저택',note:'우수 역사 건축물. 현재 문화 단지로 쓰여 외관 위주로 보세요.',source:'https://nz.trip.com/moments/poi-shaanxi-north-road-10520112',verify:'https://nz.trip.com/moments/poi-shaanxi-north-road-10520112',precision:'대략 위치'},
 {id:'trees',name:'1000 트리',en:'1000 Trees',cn:'天安千树',cat:'building',area:'징안·옌핑루',address:'普陀区莫干山路600弄',lat:31.2478,lng:121.4511,approx:true,desc:'나무 기둥 1000개가 솟은 헤더윅 건물',note:'쑤저우허 옆 쇼핑몰. M50 예술 단지와 붙어 있어요.',source:'https://www.heatherwick.com/projects/buildings/1000-trees/',verify:'https://www.heatherwick.com/projects/buildings/1000-trees/',precision:'대략 위치'},
-{id:'goryeo',name:'평양 고려관 (구베이점)',en:'Pyongyang Goryeo Gubei',cn:'平壤高丽馆 古北路店',cat:'food',area:'창닝·구베이',address:'长宁区古北路1088号2楼(近黄金城道)',lat:31.2005,lng:121.4045,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'저녁 7시쯤 노래·무용 공연. 정보가 오래됐을 수 있어 大众点评에서 영업 확인 필요. 푸둥점(松林路357号 通茂大酒店1楼)도 있음.',source:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
+{id:'goryeo',name:'평양 고려관 (구베이점)',en:'Pyongyang Goryeo Gubei',cn:'平壤高丽馆 古北路店',cat:'food',area:'창닝·구베이',address:'长宁区古北路1088号2楼(近黄金城道)',lat:31.2005,lng:121.4045,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'☎ 021-6278-1606. 저녁 16:45–22:30 영업(자료마다 다름), 2025년 기사에도 영업 중. 저녁 1인 400위안 이상, 실내 사진은 허락 필요. 저녁 7시쯤 공연. 푸둥점(松林路357号 通茂大酒店1楼)도 있음.',source:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
 ];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
@@ -72,7 +72,7 @@ const TRIP = [
 {date:'12/8',dow:'화',title:'징안 → 창닝 · 고려관 저녁',memo:'동쪽(징안)에서 시작해 서쪽(창닝)으로 이동하고, 저녁은 근처 구베이의 고려관에서 공연과 함께 먹어요.',stops:[
   {t:'10:30',id:'hotel',label:'느긋하게 출발',tip:'택시 10분'},
   {t:'11:00',id:'label',tip:'쥐루루 796호'},
-  {t:'11:45',id:'spot',tip:'택시 7분. 커피와 가벼운 브런치'},
+  {t:'11:45',id:'spot',tip:'택시 7분. 2시간 뒤 훠궈라 커피 위주로'},
   {t:'12:45',id:'zamani',tip:'택시 5분. 옌핑루 425호 2동 4층, 간판이 잘 안 보여요'},
   {t:'13:45',id:'hong',tip:'택시 12분. 훠궈 점심, 매운 정도 조절 가능'},
   {t:'15:15',id:'columbia',tip:'걸어서 10분'},
