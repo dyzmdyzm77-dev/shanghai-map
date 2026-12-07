@@ -42,7 +42,7 @@ const PLACES = [
 {id:'citysuper',name:'시티 슈퍼마켓 르웨광점',en:'City Supermarket · Sun Moon Light',cn:'城市超市（日月光广场店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2066,lng:121.4688,approx:true,desc:'수입 식품 위주 마트',note:'허마와 같은 건물 B1. 자료가 오래돼 영업 여부 확인 필요.',source:'https://m.tuniu.com/shopping/3226509/',verify:'https://m.tuniu.com/shopping/3226509/',precision:'쇼핑몰 대략 위치'},
 ];
 // 다녀온 곳 (회색 처리)
-const VISITED = ['zhang','prada','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees'];
+const VISITED = ['zhang','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees'];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
 {date:'12/6',dow:'일',title:'도착 · 징안·와이탄',memo:'09:05 출발 → 10:05 푸둥공항(PVG). 새벽 비행이라 오후에 2시간 쉬어요. 숙소 상하이 시티호텔(上海城市酒店, 黄浦区 陕西南路5-7号 · 체크인 14:00 / 체크아웃 12:00).',stops:[
