@@ -283,7 +283,7 @@ function select(id, { push = true, fly = true } = {}){
   if (push) history.pushState({ place: id }, '', '#' + id);
   if (isMobile()) setSnap('peek');
   highlightMarkers();
-  if (fly && p.lat) { const b = legBounds(activeLeg()); if (b) map.fitBounds(b, { padding: padding(), maxZoom: 16, duration: 900 }); else flyToPlace(p); }
+  if (fly && p.lat) { const b = legBounds(activeLeg()); if (b) fitLeg(b); else flyToPlace(p); }
 }
 function deselect(){
   state.selected = null;
@@ -315,7 +315,7 @@ function padding(){
   const top = $('#topbar').getBoundingClientRect().bottom + 16;
   if (!isMobile()) return { top: 60, bottom: 60, left: 60, right: 80 };
   const sheetH = parseFloat(getComputedStyle(root).getPropertyValue('--sheet-visible')) || 0;
-  return { top, bottom: Math.min(sheetH, window.innerHeight * .55) + 48, left: 40, right: 64 };
+  return { top, bottom: Math.min(sheetH, window.innerHeight * .55) + 24, left: 32, right: 60 };
 }
 function flyToPlace(p){
   map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 15.5), padding: padding(), duration: 900, essential: true });
@@ -384,7 +384,7 @@ function focusPlace(id, k = null){
   document.querySelectorAll('#list .item').forEach(el => el.classList.toggle('active', k != null ? el.dataset.k == k : el.dataset.id === id));
   highlightMarkers();
   const b = legBounds(activeLeg());
-  if (b) map.fitBounds(b, { padding: padding(), maxZoom: 16, duration: 900 });
+  if (b) fitLeg(b);
   else if (p.lat) flyToPlace(p);
 }
 function highlightMarkers(){
@@ -460,6 +460,17 @@ function highlightLeg(){
   map.setPaintProperty('route-casing', 'line-opacity', op(.9, .25));
   map.setPaintProperty('route', 'line-width', k < 0 ? 5 : ['case', ['==', ['get', 'n'], k + 1], 7, 4]);
   map.setPaintProperty('route-arrows', 'icon-opacity', op(1, 0));
+}
+// 구간 전체가 보이게 이동. 여백이 화면보다 크면 MapLibre가 이동을 포기하므로 여백을 줄여서라도 맞춘다.
+function fitLeg(b){
+  const el = map.getContainer(), W = el.clientWidth, H = el.clientHeight;
+  const pad = padding();
+  const fitV = Math.max(0, H - 120), fitH = Math.max(0, W - 80);
+  if (pad.top + pad.bottom > fitV) { const s = fitV / (pad.top + pad.bottom); pad.top *= s; pad.bottom *= s; }
+  if (pad.left + pad.right > fitH) { const s = fitH / (pad.left + pad.right); pad.left *= s; pad.right *= s; }
+  map.stop();
+  if (map.cameraForBounds(b, { padding: pad, maxZoom: 16 })) map.fitBounds(b, { padding: pad, maxZoom: 16, duration: 900, essential: true });
+  else map.flyTo({ center: b.getCenter(), zoom: Math.min(map.getZoom(), 14), padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 900, essential: true });
 }
 function legBounds(k){
   const c = routeLegs[k]; if (!c || c.length < 2) return null;
