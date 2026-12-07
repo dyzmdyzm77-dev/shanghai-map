@@ -40,13 +40,14 @@ const PLACES = [
 {id:'goryeo',name:'평양 고려관 (구베이점)',en:'Pyongyang Goryeo Gubei',cn:'平壤高丽馆 古北路店',cat:'food',area:'창닝·구베이',address:'长宁区古北路1088号2楼(近黄金城道)',lat:31.2005,lng:121.4045,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'☎ 021-6278-1606. 저녁 16:45–22:30 영업(자료마다 다름), 2025년 기사에도 영업 중. 저녁 1인 400위안 이상, 실내 사진은 허락 필요. 저녁 7시쯤 공연. 푸둥점(松林路357号 通茂大酒店1楼)도 있음.',source:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
 {id:'hema',name:'허마셴성 르웨광점',en:'Freshippo · Sun Moon Light',cn:'盒马鲜生（打浦桥日月光店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2068,lng:121.4692,approx:true,desc:'기념품 과자·차 사기 좋은 큰 마트',note:'르웨광 센터 영업 10:00–22:00(허마 자체 시간은 미확인, 22시 전 도착 권장). 지하철 9호선 다푸차오역 앞. 지쓰리 스튜디오에서 걸어서 10–15분. 무거운 과자는 수하물로. 영업 여부는 허마 앱으로 확인.',source:'https://sh.city8.com/shopping/8da6fq794jobba7b1b',verify:'https://you.ctrip.com/shopping/shanghai2/1360505-vista.html',precision:'쇼핑몰 대략 위치'},
 {id:'citysuper',name:'시티 슈퍼마켓 르웨광점',en:'City Supermarket · Sun Moon Light',cn:'城市超市（日月光广场店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2066,lng:121.4688,approx:true,desc:'수입 식품 위주 마트',note:'허마와 같은 건물 B1. 자료가 오래돼 영업 여부 확인 필요.',source:'https://m.tuniu.com/shopping/3226509/',verify:'https://m.tuniu.com/shopping/3226509/',precision:'쇼핑몰 대략 위치'},
+{id:'pvg',name:'푸둥국제공항',en:'Shanghai Pudong International Airport',cn:'上海浦东国际机场',cat:'other',area:'푸둥공항',address:'浦东新区启航路900号',lat:31.1443,lng:121.8083,approx:true,desc:'도착·출국 공항',note:'숙소에서 택시 50–60분. 귀국편 12/10 02:15 출발.',source:'https://www.shanghaiairport.com/',verify:'https://www.shanghaiairport.com/',precision:'공항 대략 위치'},
 ];
 // 다녀온 곳 (회색 처리)
 const VISITED = ['zhang','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees'];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
 {date:'12/6',dow:'일',title:'도착 · 징안·와이탄',memo:'09:05 출발 → 10:05 푸둥공항(PVG). 새벽 비행이라 오후에 2시간 쉬어요. 숙소 상하이 시티호텔(上海城市酒店, 黄浦区 陕西南路5-7号 · 체크인 14:00 / 체크아웃 12:00).',stops:[
-  {t:'10:05',label:'푸둥공항(PVG) 도착 · 입국심사',tip:'입국·짐 찾기 약 1시간'},
+  {t:'10:05',id:'pvg',label:'푸둥공항(PVG) 도착 · 입국심사',tip:'입국·짐 찾기 약 1시간'},
   {t:'11:15',label:'공항 → 숙소 이동',tip:'택시(디디) 약 50–60분. 기사에게 "上海城市酒店 陕西南路5-7号" 보여주기'},
   {t:'12:30',id:'hotel',label:'숙소 도착',tip:'짐만 먼저 맡기기. 체크인은 14:00부터, 짐 보관 무료'},
   {t:'13:00',id:'zhang',tip:'숙소에서 걸어서 10분. 근처에서 점심'},
@@ -93,7 +94,7 @@ const TRIP = [
   {t:'18:00',id:'xiao',tip:'택시 5분. 홍소육 저녁'},
   {t:'20:00',id:'hotel',label:'숙소에서 짐 찾기',tip:'택시 7분. 바로 공항으로'},
   {t:'20:15',label:'공항 이동',tip:'택시 50–60분'},
-  {t:'21:15',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
+  {t:'21:15',id:'pvg',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
 ];
 
 // 추가 사진 (Wikimedia Commons 자유 라이선스). 상세 화면에서 좌우로 넘겨 봄.
