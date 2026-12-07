@@ -168,13 +168,13 @@ function renderList(items){
       const p = s.id && byId(s.id);
       if (!p) return `<li class="item free"><div class="time">${s.t}</div><div class="item-text"><h2>${esc(s.label)}</h2>${s.tip ? `<p>${esc(s.tip)}</p>` : ''}</div></li>`;
       const c = catOf(p.cat);
-      if (p.id === 'hotel') return `<li class="item stay" data-id="${p.id}" style="--c:${c.color}"><div class="time">${s.t}</div><div class="item-text"><div class="item-meta"><span class="stay-ico">${catIcon(c)}</span><b>${esc(s.label || '숙소')}</b></div><h2>${esc(nameOf(p))}</h2>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}</div></li>`;
+      if (p.id === 'hotel') return `<li class="item stay" data-id="${p.id}" style="--c:${c.color}"><div class="time">${s.t}</div><div class="item-text"><div class="item-meta"><span class="stay-ico">${catIcon(c)}</span><b>${esc(s.label || '숙소')}</b></div><h2>${esc(nameOf(p))}${VISITED.includes(p.id) ? '<span class="done-tag">다녀옴</span>' : ''}</h2>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}</div></li>`;
       n++;
-      return `<li class="item ${(state.selected || state.focus) === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
+      return `<li class="item ${(state.selected || state.focus) === p.id ? 'active' : ''}${VISITED.includes(p.id) ? ' done' : ''}" data-id="${p.id}" style="--c:${c.color}">
         <div class="time">${s.t}</div>
         <div class="item-text">
           <div class="item-meta"><em class="step">${n}</em><b>${c.name}</b>·<span>${esc(p.area)}</span></div>
-          <h2>${esc(nameOf(p))}</h2>
+          <h2>${esc(nameOf(p))}${VISITED.includes(p.id) ? '<span class="done-tag">다녀옴</span>' : ''}</h2>
           ${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : `<p>${esc(p.desc)}</p>`}
         </div>
         ${thumb(p)}
@@ -184,10 +184,10 @@ function renderList(items){
   }
   $('#list').innerHTML = items.length ? items.map((p, i) => {
     const c = catOf(p.cat), on = saved.has(p.id);
-    return `<li class="item ${(state.selected || state.focus) === p.id ? 'active' : ''}" data-id="${p.id}" style="--c:${c.color}">
+    return `<li class="item ${(state.selected || state.focus) === p.id ? 'active' : ''}${VISITED.includes(p.id) ? ' done' : ''}" data-id="${p.id}" style="--c:${c.color}">
       <div class="item-text">
         <div class="item-meta">${day ? `<em class="step">${i + 1}</em>` : ''}<b>${c.name}</b>·<span>${esc(p.area)}</span></div>
-        <h2>${esc(nameOf(p))}</h2>
+        <h2>${esc(nameOf(p))}${VISITED.includes(p.id) ? '<span class="done-tag">다녀옴</span>' : ''}</h2>
         <p>${esc(p.desc)}</p>
         ${p.status ? `<span class="badge">${esc(p.status)}</span>` : ''}
       </div>
@@ -239,7 +239,7 @@ function renderDetail(p){
     </div>
     <div class="detail-head" style="--c:${c.color}">
       <div class="detail-cat">${c.name} <span>· ${esc(p.area)}</span></div>
-      <h2>${esc(nameOf(p))}</h2>
+      <h2>${esc(nameOf(p))}${VISITED.includes(p.id) ? '<span class="done-tag">다녀옴</span>' : ''}</h2>
       <p class="detail-sub">${esc(subOf(p))}</p>
     </div>
     <div class="actions">
@@ -369,7 +369,7 @@ for (const p of PLACES) {
   const c = catOf(p.cat);
   const el = document.createElement('button');
   el.type = 'button';
-  el.className = 'pin';
+  el.className = 'pin' + (VISITED.includes(p.id) ? ' done' : '');
   el.style.setProperty('--c', c.color);
   el.setAttribute('aria-label', nameOf(p));
   el.innerHTML = `<span class="pin-dot">${catIcon(c)}</span><span class="pin-label">${esc(nameOf(p))}</span>`;

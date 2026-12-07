@@ -178,3 +178,13 @@ select.chip.on{background-color:var(--brand);color:#fff;background-image:url("da
 .item.active{background:#eef4f1;box-shadow:inset 3px 0 var(--brand)}
 .item.active h2::after{content:'  · 한 번 더 누르면 상세';font-size:11px;font-weight:400;color:var(--muted)}
 .item.stay.active h2::after{content:''}
+
+/* 다녀온 곳 */
+.item.done{background:#f4f4f4}
+.item.done h2,.item.done p,.item.done .item-meta{color:#9a9a9a}
+.item.done .thumb{filter:grayscale(1);opacity:.55}
+.item.done .step{background:#b5b5b5!important}
+.done-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:8px;background:#ddd;color:#777;font-size:11px;font-weight:600;vertical-align:2px}
+.pin.done .pin-dot{background:#a8a8a8}
+.pin.done .pin-label{color:#999}
+.pin.done{opacity:.75}

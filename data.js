@@ -41,6 +41,8 @@ const PLACES = [
 {id:'trees',name:'1000 트리',en:'1000 Trees',cn:'天安千树',cat:'building',area:'징안·옌핑루',address:'普陀区莫干山路600弄',lat:31.2478,lng:121.4511,approx:true,desc:'나무 기둥 1000개가 솟은 헤더윅 건물',note:'쑤저우허 옆 쇼핑몰. M50 예술 단지와 붙어 있어요.',source:'https://www.heatherwick.com/projects/buildings/1000-trees/',verify:'https://www.heatherwick.com/projects/buildings/1000-trees/',precision:'대략 위치'},
 {id:'goryeo',name:'평양 고려관 (구베이점)',en:'Pyongyang Goryeo Gubei',cn:'平壤高丽馆 古北路店',cat:'food',area:'창닝·구베이',address:'长宁区古北路1088号2楼(近黄金城道)',lat:31.2005,lng:121.4045,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'☎ 021-6278-1606. 저녁 16:45–22:30 영업(자료마다 다름), 2025년 기사에도 영업 중. 저녁 1인 400위안 이상, 실내 사진은 허락 필요. 저녁 7시쯤 공연. 푸둥점(松林路357号 通茂大酒店1楼)도 있음.',source:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
 ];
+// 다녀온 곳 (회색 처리)
+const VISITED = ['zhang','prada','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis'];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
 {date:'12/6',dow:'일',title:'도착 · 징안·와이탄',memo:'09:05 출발 → 10:05 푸둥공항(PVG). 새벽 비행이라 오후에 2시간 쉬어요. 숙소 상하이 시티호텔(上海城市酒店, 黄浦区 陕西南路5-7号 · 체크인 14:00 / 체크아웃 12:00).',stops:[
