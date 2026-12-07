@@ -38,7 +38,7 @@ const PLACES = [
 {id:'hedong',name:'허동구거',en:'Ho Tung Mansion',cn:'何东旧居',cat:'building',area:'징안·난징시루',address:'静安区陕西北路457号',lat:31.2333,lng:121.4557,approx:true,desc:'후데크가 설계한 1928년 르네상스풍 저택',note:'우수 역사 건축물. 현재 문화 단지로 쓰이며, 스팟 테이블이 같은 단지(10동) 안에 있어요.',source:'https://nz.trip.com/moments/poi-shaanxi-north-road-10520112',verify:'https://nz.trip.com/moments/poi-shaanxi-north-road-10520112',precision:'대략 위치'},
 {id:'trees',name:'1000 트리',en:'1000 Trees',cn:'天安千树',cat:'building',area:'징안·옌핑루',address:'普陀区莫干山路600弄',lat:31.2478,lng:121.4511,approx:true,desc:'나무 기둥 1000개가 솟은 헤더윅 건물',note:'쑤저우허 옆 쇼핑몰. M50 예술 단지와 붙어 있어요.',source:'https://www.heatherwick.com/projects/buildings/1000-trees/',verify:'https://www.heatherwick.com/projects/buildings/1000-trees/',precision:'대략 위치'},
 {id:'goryeo',name:'평양 고려관 (구베이점)',en:'Pyongyang Goryeo Gubei',cn:'平壤高丽馆 古北路店',cat:'food',area:'창닝·구베이',address:'长宁区古北路1088号2楼(近黄金城道)',lat:31.2005,lng:121.4045,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'☎ 021-6278-1606. 저녁 16:45–22:30 영업(자료마다 다름), 2025년 기사에도 영업 중. 저녁 1인 400위안 이상, 실내 사진은 허락 필요. 저녁 7시쯤 공연. 푸둥점(松林路357号 通茂大酒店1楼)도 있음.',source:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
-{id:'hema',name:'허마셴성 르웨광점',en:'Freshippo · Sun Moon Light',cn:'盒马鲜生（打浦桥日月光店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2068,lng:121.4692,approx:true,desc:'기념품 과자·차 사기 좋은 큰 마트',note:'지하철 9호선 다푸차오역 앞. 지쓰리 스튜디오에서 걸어서 10–15분. 무거운 과자는 수하물로. 영업 여부는 허마 앱으로 확인.',source:'https://sh.city8.com/shopping/8da6fq794jobba7b1b',verify:'https://you.ctrip.com/shopping/shanghai2/1360505-vista.html',precision:'쇼핑몰 대략 위치'},
+{id:'hema',name:'허마셴성 르웨광점',en:'Freshippo · Sun Moon Light',cn:'盒马鲜生（打浦桥日月光店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2068,lng:121.4692,approx:true,desc:'기념품 과자·차 사기 좋은 큰 마트',note:'르웨광 센터 영업 10:00–22:00(허마 자체 시간은 미확인, 22시 전 도착 권장). 지하철 9호선 다푸차오역 앞. 지쓰리 스튜디오에서 걸어서 10–15분. 무거운 과자는 수하물로. 영업 여부는 허마 앱으로 확인.',source:'https://sh.city8.com/shopping/8da6fq794jobba7b1b',verify:'https://you.ctrip.com/shopping/shanghai2/1360505-vista.html',precision:'쇼핑몰 대략 위치'},
 {id:'citysuper',name:'시티 슈퍼마켓 르웨광점',en:'City Supermarket · Sun Moon Light',cn:'城市超市（日月光广场店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2066,lng:121.4688,approx:true,desc:'수입 식품 위주 마트',note:'허마와 같은 건물 B1. 자료가 오래돼 영업 여부 확인 필요.',source:'https://m.tuniu.com/shopping/3226509/',verify:'https://m.tuniu.com/shopping/3226509/',precision:'쇼핑몰 대략 위치'},
 ];
 // 다녀온 곳 (회색 처리)
@@ -80,7 +80,7 @@ const TRIP = [
   {t:'16:15',label:'근처 카페에서 쉬기',tip:'저녁 전 2시간 여유'},
   {t:'18:30',id:'goryeo',tip:'택시 10분. 19시쯤 공연'},
   {t:'20:30',id:'g3',tip:'택시 20분. 숙소 가는 길에 기념 포토부스'},
-  {t:'20:50',id:'hema',tip:'걸어서 10–15분. 기념품 과자 쇼핑 (르웨광 B1, 마감 시간 확인)'},
+  {t:'20:50',id:'hema',tip:'걸어서 10–15분. 기념품 과자 쇼핑 (르웨광 B1, 몰은 22:00 마감)'},
   {t:'20:50',id:'citysuper',tip:'허마와 같은 층. 수입 과자 구경'},
   {t:'21:45',id:'hotel',label:'숙소 복귀',tip:'택시 5분'}]},
 {date:'12/9',dow:'수',title:'마지막 날 · 예원·와이탄·푸둥',memo:'귀국편은 12/10(목) 02:15 푸둥공항 출발 → 04:55 인천 도착. 23:15까지 공항 도착. 남쪽(예원)에서 북쪽(와이탄→홍커우)으로 올라가며 일몰은 전망대에서, 저녁은 숙소 근처에서.',stops:[
