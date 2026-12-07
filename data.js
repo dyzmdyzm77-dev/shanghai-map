@@ -32,7 +32,6 @@ const PLACES = [
 {id:'harmay',photo:{"path":"https://english.shanghai.gov.cn/cmsres/c1/c14d82298af845dab8ee418857685a83/5da4d68d01ffe899b5ada7355657e44a.png","source":"https://english.shanghai.gov.cn/en-SpecialtyShoppingAreas/20250605/fc354fd4cdf2483593aaf26ffbc1e680.html","credit":"쉬후이구 문화관광국"},name:'HARMAY',ko:'하메이',en:'HARMAY · Wukang / Anfu',cn:'HARMAY 話梅（武康路店）',cat:'other',area:'우캉루·안푸루',address:'徐汇区武康路55号（安福路路口）',lat:31.2152495,lng:121.4360695,desc:'화장품과 향수',source:'https://www.harmay.com/',verify:'https://localshanghai.com/where-to-buy-chinese-makeup-shanghai/',precision:'OSM 매장 위치'},
 {id:'hotel',name:'상하이 시티호텔',en:'City Hotel Shanghai',cn:'上海城市酒店',cat:'stay',area:'숙소',address:'黄浦区陕西南路5-7号',lat:31.2226,lng:121.4597,approx:true,desc:'숙소 · 체크인 14:00 / 체크아웃 12:00',note:'Trip.com 숙소 정보 기준: 체크인 14:00 이후, 체크아웃 12:00 이전, 프런트 24시간, 짐 보관 무료. 택시 기사에게 중국어 이름과 주소를 보여주세요.',source:'https://ae.trip.com/hotels/shanghai-hotel-detail-375568/city-hotel',verify:'https://ae.trip.com/hotels/shanghai-hotel-detail-375568/city-hotel',precision:'주소 기준 대략 위치'},
 {id:'yuyuan',name:'예원',en:'Yu Garden',cn:'豫园',cat:'building',area:'예원·라오시먼',address:'黄浦区安仁街218号',lat:31.2272,lng:121.4921,approx:true,desc:'명나라 정원과 옛 상하이 거리',note:'여러 여행 안내에 따르면 화–일 09:00–16:30, 마지막 입장 16:00, 월요일 휴관(일부 공휴일 제외)입니다. 표는 당일만 유효합니다. 방문 전 공식 채널에서 운영 시간을 확인하세요.',source:'https://www.trip.com/guide/attraction/yu-garden-tickets.html',verify:'https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html',precision:'정원 주변 대략 위치'},
-{id:'xintiandi',name:'신톈디',en:'Xintiandi',cn:'新天地',cat:'building',area:'신톈디',address:'黄浦区太仓路181弄',lat:31.2195,lng:121.4740,approx:true,desc:'스쿠먼 건물을 고친 저녁 산책 거리',note:'스쿠먼 골목을 식당·카페·상점으로 바꾼 거리입니다. 숙소(상하이 시티호텔)에서 택시로 5분 안팎입니다.',source:'https://www.xintiandi.com/',verify:'https://www.xintiandi.com/',precision:'거리 중심 대략 위치'},
 {id:'fosun',name:'푸싱 아트센터',en:'Fosun Foundation',cn:'复星艺术中心',cat:'art',area:'와이탄·홍커우',address:'黄浦区中山东二路600号',lat:31.2366,lng:121.4937,approx:true,desc:'움직이는 커튼 외관의 와이탄 미술관',note:'외부 파사드의 금색 커튼이 정시에 회전합니다. 월요일 휴관.',source:'https://www.fosunfoundation.org.cn/',verify:'https://www.fosunfoundation.org.cn/',precision:'건물 대략 위치'},
 {id:'stage',name:'더 스테이지 전망대',en:'The Stage',cn:'白玉兰观景台',cat:'other',area:'와이탄·홍커우',address:'虹口区东大名路501号 白玉兰广场 顶层',lat:31.2500,lng:121.4995,approx:true,desc:'320m 높이에서 와이탄·루자쭈이를 한 번에',note:'2025년 4월 개장. 13:00–21:00, 마지막 입장 20:30(트립닷컴 기준, 방문 전 확인).',source:'https://www.trip.com/t/laLes5fL9X2',verify:'https://english.shanghai.gov.cn/en-SightseeingSpotlights-Videos-WhatsNew/20250416/acebad26fb54400191d69bde5c48c8b5.html',precision:'건물 대략 위치'},
 {id:'louis',name:'루이비통 루이호',en:'Louis Vuitton The Louis',cn:'路易号',cat:'building',area:'징안·난징시루',address:'静安区南京西路 兴业太古汇',lat:31.2305,lng:121.4602,approx:true,desc:'거대한 배 모양의 루이비통 공간',note:'흥업태고휘 앞 배 모양 건물. 전시·카페·매장이 있고 예약이 필요할 수 있어요.',source:'https://www.louisvuitton.cn/',verify:'https://www.louisvuitton.cn/',precision:'대략 위치'},
@@ -87,12 +86,11 @@ const TRIP = [
   {t:'14:45',id:'ram',tip:'택시 15분. 와이탄 북쪽 끝'},
   {t:'15:45',id:'lao',tip:'택시 7분. 콘크리트 회랑'},
   {t:'16:30',id:'stage',tip:'걸어서 10분. 일몰 16:55 → 야경까지'},
-  {t:'17:45',id:'xintiandi',tip:'택시 20분. 저녁 산책'},
-  {t:'18:30',id:'g3',tip:'택시 7분. 마지막 기념 포토부스'},
-  {t:'19:00',id:'xiao',tip:'같은 거리. 홍소육 저녁'},
-  {t:'20:30',id:'hotel',label:'숙소에서 짐 찾기',tip:'택시 7분. 바로 공항으로'},
-  {t:'20:45',label:'공항 이동',tip:'택시 50–60분'},
-  {t:'21:45',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
+  {t:'17:45',id:'g3',tip:'택시 20분. 마지막 기념 포토부스'},
+  {t:'18:15',id:'xiao',tip:'같은 거리. 홍소육 저녁'},
+  {t:'20:00',id:'hotel',label:'숙소에서 짐 찾기',tip:'택시 7분. 바로 공항으로'},
+  {t:'20:15',label:'공항 이동',tip:'택시 50–60분'},
+  {t:'21:15',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
 ];
 
 // 추가 사진 (Wikimedia Commons 자유 라이선스). 상세 화면에서 좌우로 넘겨 봄.
