@@ -210,32 +210,6 @@ const EXTRA_PHOTOS = {
 "license": "CC BY-SA 4.0"
 }
 ],
-"xintiandi": [
-{
-"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg/960px-Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg",
-"source": "https://commons.wikimedia.org/wiki/File:Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg",
-"credit": "Leynadmar",
-"license": "CC BY-SA 4.0"
-},
-{
-"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Xintiandi_Style_I%2C_Shanghai%2C_China_-_54272980778.jpg/960px-Xintiandi_Style_I%2C_Shanghai%2C_China_-_54272980778.jpg",
-"source": "https://commons.wikimedia.org/wiki/File:Xintiandi_Style_I,_Shanghai,_China_-_54272980778.jpg",
-"credit": "Juan Antonio Segal",
-"license": "CC BY 2.0"
-},
-{
-"path": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Xintiandi_Style_I_%2820250610164106%29.jpg/960px-Xintiandi_Style_I_%2820250610164106%29.jpg",
-"source": "https://commons.wikimedia.org/wiki/File:Xintiandi_Style_I_(20250610164106).jpg",
-"credit": "N509FZ",
-"license": "CC BY-SA 4.0"
-},
-{
-"path": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Xintiandi_gem.jpg",
-"source": "https://commons.wikimedia.org/wiki/File:Xintiandi_gem.jpg",
-"credit": "JakeLM",
-"license": "CC BY 2.5"
-}
-],
 "library": [
 {
 "path": "https://upload.wikimedia.org/wikipedia/commons/7/7a/%E5%BE%90%E5%AE%B6%E6%B1%87%E4%B9%A6%E9%99%A2.jpg",
