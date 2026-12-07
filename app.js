@@ -401,10 +401,32 @@ function showMarkers(items){
   }
   drawRoute(order ? items.filter(p => p.lat) : []);
 }
+// 도로 경로: OSRM으로 받아 브라우저에 저장. 실패하면 직선으로 그린다.
+let routeSeq = 0;
+function setRoute(coords){
+  if (!map.getSource('route')) return;
+  map.getSource('route').setData(coords.length > 1 ? { type:'Feature', geometry:{ type:'LineString', coordinates: coords } } : { type:'FeatureCollection', features:[] });
+}
+async function roadCoords(stops){
+  const pts = stops.map(p => [+p.lng.toFixed(5), +p.lat.toFixed(5)]).filter((c, i, arr) => !i || c.join() !== arr[i-1].join());
+  if (pts.length < 2) return null;
+  const key = 'route:' + pts.map(c => c.join(',')).join(';');
+  try { const hit = localStorage.getItem(key); if (hit) return JSON.parse(hit); } catch {}
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + pts.map(c => c.join(',')).join(';') + '?overview=full&geometries=geojson', { signal: ctrl.signal });
+    const j = await r.json();
+    if (j.code !== 'Ok') return null;
+    const coords = j.routes[0].geometry.coordinates;
+    try { localStorage.setItem(key, JSON.stringify(coords)); } catch {}
+    return coords;
+  } catch { return null; } finally { clearTimeout(timer); }
+}
 function drawRoute(stops){
-  const data = { type:'Feature', geometry:{ type:'LineString', coordinates: stops.map(p => [p.lng, p.lat]) } };
   if (!map.getSource('route')) { pendingRoute = stops; return; }
-  map.getSource('route').setData(stops.length > 1 ? data : { type:'FeatureCollection', features:[] });
+  const seq = ++routeSeq;
+  setRoute(stops.length > 1 ? stops.map(p => [p.lng, p.lat]) : []);
+  if (stops.length > 1) roadCoords(stops).then(c => { if (c && seq === routeSeq) setRoute(c); });
 }
 let pendingRoute = [];
 const updateZoomClass = () => $('#map').classList.toggle('map-far', map.getZoom() < 13.3);
@@ -425,7 +447,7 @@ map.on('load', () => {
   localizeLabels();
   map.addSource('route', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
   map.addLayer({ id:'route', type:'line', source:'route', layout:{ 'line-cap':'round', 'line-join':'round' },
-    paint:{ 'line-color':'#184d42', 'line-width':3, 'line-opacity':.75, 'line-dasharray':[1.5, 1.5] } });
+    paint:{ 'line-color':'#2f6fd6', 'line-width':4, 'line-opacity':.8 } });
   drawRoute(pendingRoute);
   if (map.getLayer('building-3d')) map.setLayoutProperty('building-3d', 'visibility', 'none');
 });
