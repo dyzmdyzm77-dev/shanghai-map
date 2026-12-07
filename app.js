@@ -408,6 +408,8 @@ function showMarkers(items){
 }
 // 도로 경로: 구간마다 OSRM으로 받아 브라우저에 저장. 실패한 구간은 직선.
 // 구간마다 색을 바꾸고(순서대로 연한→진한) 진행 방향 화살표를 그린다.
+// 미리 계산해 둔 도로 경로(중국에서 길찾기 서버가 막혀도 동작)
+const ROUTES = fetch('routes.json?v=' + (document.querySelector('script[type=module]').src.split('v=')[1] || '')).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 let routeSeq = 0, routeLegs = [], legEnds = [], legOfStop = [];
 const LEG_COLORS = ['#4fc3f7','#29b6f6','#1e88e5','#3949ab','#5e35b1','#8e24aa','#d81b60','#e53935','#f4511e','#fb8c00','#7cb342','#00897b'];
 function setRoute(legs){
@@ -418,7 +420,8 @@ function setRoute(legs){
 async function legCoords(a, b){
   const pts = [[+a.lng.toFixed(5), +a.lat.toFixed(5)], [+b.lng.toFixed(5), +b.lat.toFixed(5)]];
   if (pts[0].join() === pts[1].join()) return null;
-  const key = 'leg:' + pts.map(c => c.join(',')).join(';');
+  const raw = pts.map(c => c.join(',')).join(';'), key = 'leg:' + raw;
+  const pre = (await ROUTES)[raw]; if (pre) return pre;
   try { const hit = localStorage.getItem(key); if (hit) return JSON.parse(hit); } catch {}
   const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
