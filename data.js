@@ -41,6 +41,7 @@ const PLACES = [
 {id:'hema',name:'허마셴성 르웨광점',en:'Freshippo · Sun Moon Light',cn:'盒马鲜生（打浦桥日月光店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2068,lng:121.4692,approx:true,desc:'기념품 과자·차 사기 좋은 큰 마트',note:'르웨광 센터 영업 10:00–22:00(허마 자체 시간은 미확인, 22시 전 도착 권장). 지하철 9호선 다푸차오역 앞. 지쓰리 스튜디오에서 걸어서 10–15분. 무거운 과자는 수하물로. 영업 여부는 허마 앱으로 확인.',source:'https://sh.city8.com/shopping/8da6fq794jobba7b1b',verify:'https://you.ctrip.com/shopping/shanghai2/1360505-vista.html',precision:'쇼핑몰 대략 위치'},
 {id:'citysuper',name:'시티 슈퍼마켓 르웨광점',en:'City Supermarket · Sun Moon Light',cn:'城市超市（日月光广场店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2066,lng:121.4688,approx:true,desc:'수입 식품 위주 마트',note:'허마와 같은 건물 B1. 자료가 오래돼 영업 여부 확인 필요.',source:'https://m.tuniu.com/shopping/3226509/',verify:'https://m.tuniu.com/shopping/3226509/',precision:'쇼핑몰 대략 위치'},
 {id:'pvg',name:'푸둥국제공항',en:'Shanghai Pudong International Airport',cn:'上海浦东国际机场',cat:'other',area:'푸둥공항',address:'浦东新区启航路900号',lat:31.1443,lng:121.8083,approx:true,desc:'도착·출국 공항',note:'숙소에서 택시 50–60분. 귀국편 12/10 02:15 출발.',source:'https://www.shanghaiairport.com/',verify:'https://www.shanghaiairport.com/',precision:'공항 대략 위치'},
+{id:'xintiandi',name:'신톈디',en:'Xintiandi',cn:'新天地',cat:'building',area:'신톈디',address:'黄浦区太仓路181弄',lat:31.2195,lng:121.4740,approx:true,desc:'스쿠먼 건물을 고친 저녁 산책 거리',note:'스쿠먼 골목을 식당·카페·상점으로 바꾼 거리입니다. 숙소(상하이 시티호텔)에서 택시로 5분 안팎입니다.',source:'https://www.xintiandi.com/',verify:'https://www.xintiandi.com/',precision:'거리 중심 대략 위치'},
 ];
 // 다녀온 곳 (회색 처리)
 const VISITED = ['zhang','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees'];
@@ -90,8 +91,8 @@ const TRIP = [
   {t:'13:00',id:'ram',tip:'택시 10분. 와이탄 북쪽 끝'},
   {t:'14:00',id:'dim',tip:'택시 5분. 바이위란 광장 2층 딤섬 점심'},
   {t:'15:30',id:'lao',tip:'걸어서 10–15분. 콘크리트 회랑'},
-  {t:'16:30',label:'숙소 근처 카페에서 쉬기',tip:'택시 20분. 8일에 지쓰리 스튜디오를 못 갔으면 이 시간에'},
-  {t:'18:00',id:'xiao',tip:'택시 5분. 홍소육 저녁'},
+  {t:'16:30',id:'xintiandi',tip:'택시 20분. 산책하며 카페에서 쉬기 (지쓰리를 못 갔으면 이 시간에, 택시 7분)'},
+  {t:'18:00',id:'xiao',tip:'택시 7분. 홍소육 저녁'},
   {t:'20:00',id:'hotel',label:'숙소에서 짐 찾기',tip:'택시 7분. 바로 공항으로'},
   {t:'20:15',label:'공항 이동',tip:'택시 50–60분'},
   {t:'21:15',id:'pvg',label:'푸둥공항 도착 · 체크인',tip:'02:15 출발 → 인천 04:55 도착'}]}
