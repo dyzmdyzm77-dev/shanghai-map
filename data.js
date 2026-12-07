@@ -42,7 +42,7 @@ const PLACES = [
 {id:'goryeo',name:'평양 고려관 (구베이점)',en:'Pyongyang Goryeo Gubei',cn:'平壤高丽馆 古北路店',cat:'food',area:'창닝·구베이',address:'长宁区古北路1088号2楼(近黄金城道)',lat:31.2005,lng:121.4045,approx:true,desc:'북한식 냉면·불고기, 저녁 공연',note:'☎ 021-6278-1606. 저녁 16:45–22:30 영업(자료마다 다름), 2025년 기사에도 영업 중. 저녁 1인 400위안 이상, 실내 사진은 허락 필요. 저녁 7시쯤 공연. 푸둥점(松林路357号 通茂大酒店1楼)도 있음.',source:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',verify:'https://www.smartshanghai.com/venue/17694/pingrang_gaoli_gubei_lu',precision:'대략 위치 · 영업 미확인'},
 ];
 // 다녀온 곳 (회색 처리)
-const VISITED = ['zhang','prada','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis'];
+const VISITED = ['zhang','prada','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees'];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
 {date:'12/6',dow:'일',title:'도착 · 징안·와이탄',memo:'09:05 출발 → 10:05 푸둥공항(PVG). 새벽 비행이라 오후에 2시간 쉬어요. 숙소 상하이 시티호텔(上海城市酒店, 黄浦区 陕西南路5-7号 · 체크인 14:00 / 체크아웃 12:00).',stops:[
@@ -70,16 +70,15 @@ const TRIP = [
   {t:'18:30',id:'sichuan',tip:'바질 칵테일 꼭 주문'},
   {t:'20:15',id:'louis',tip:'택시 15분. 밤 조명 켜진 배 모양 건물'},
   {t:'21:00',id:'hotel',label:'숙소 복귀',tip:'택시 7분 또는 걸어서 20분'}]},
-{date:'12/8',dow:'화',title:'징안 북쪽 → 창닝 · 고려관 저녁',memo:'숙소 근처 브런치로 시작해 북쪽(1000 트리)을 찍고 서쪽 창닝으로 한 방향으로만 이동해요. 저녁은 구베이 고려관.',stops:[
-  {t:'10:00',id:'hotel',label:'출발',tip:'택시 7분'},
-  {t:'10:15',id:'spot',tip:'브런치. 허동구거(何东旧居) 단지 안이라 먹고 저택 외관도 같이 보기. 훠궈가 14시라 가볍게'},
-  {t:'11:15',id:'trees',tip:'택시 10분. 몰 10:00 오픈'},
-  {t:'12:30',id:'zamani',tip:'택시 7분. 옌핑루 425호 2동 4층, 간판이 잘 안 보여요'},
-  {t:'13:15',id:'label',tip:'택시 5분. 쥐루루 796호'},
-  {t:'14:00',id:'hong',tip:'택시 10분. 훠궈 점심, 매운 정도 조절 가능'},
-  {t:'15:30',id:'columbia',tip:'걸어서 5분'},
-  {t:'16:15',id:'maison',tip:'걸어서 5분. 빌라 숍 구경'},
-  {t:'17:00',label:'근처 카페에서 쉬기',tip:'저녁 전 1시간 반 여유'},
+{date:'12/8',dow:'화',title:'징안 → 창닝 · 고려관 저녁',memo:'숙소 근처 브런치로 시작해 서쪽 창닝으로 한 방향으로만 이동해요. 저녁은 구베이 고려관.',stops:[
+  {t:'10:15',id:'hotel',label:'출발',tip:'택시 7분'},
+  {t:'10:30',id:'spot',tip:'브런치. 허동구거(何东旧居) 단지 안이라 먹고 저택 외관도 같이 보기. 훠궈가 13:30이라 가볍게'},
+  {t:'11:45',id:'zamani',tip:'택시 7분. 옌핑루 425호 2동 4층, 간판이 잘 안 보여요'},
+  {t:'12:30',id:'label',tip:'택시 5분. 쥐루루 796호'},
+  {t:'13:30',id:'hong',tip:'택시 10분. 훠궈 점심, 매운 정도 조절 가능'},
+  {t:'15:00',id:'columbia',tip:'걸어서 5분'},
+  {t:'15:45',id:'maison',tip:'걸어서 5분. 빌라 숍 구경'},
+  {t:'16:45',label:'근처 카페에서 쉬기',tip:'저녁 전 1시간 반 여유'},
   {t:'18:30',id:'goryeo',tip:'택시 10분. 19시쯤 공연'},
   {t:'20:30',id:'hotel',label:'숙소 복귀',tip:'택시 20–25분'}]},
 {date:'12/9',dow:'수',title:'마지막 날 · 예원·와이탄·푸둥',memo:'귀국편은 12/10(목) 02:15 푸둥공항 출발 → 04:55 인천 도착. 23:15까지 공항 도착. 남쪽(예원)에서 북쪽(와이탄→홍커우)으로 올라가며 일몰은 전망대에서, 저녁은 숙소 근처에서.',stops:[
