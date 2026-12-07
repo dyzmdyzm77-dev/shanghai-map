@@ -163,14 +163,15 @@ function renderList(items){
   $('#count').textContent = `${new Set(items.filter(p => p.id !== 'hotel').map(p => p.id)).size}곳`;
   $('#dayMemo').hidden = !day; $('#dayMemo').textContent = day ? day.memo : '';
   if (day) {
-    let n = 0;
+    let n = 0, k = -1;
     $('#list').innerHTML = day.stops.map(s => {
       const p = s.id && byId(s.id);
       if (!p) return `<li class="item free"><div class="time">${s.t}</div><div class="item-text"><h2>${esc(s.label)}</h2>${s.tip ? `<p>${esc(s.tip)}</p>` : ''}</div></li>`;
-      const c = catOf(p.cat);
-      if (p.id === 'hotel') return `<li class="item stay" data-id="${p.id}" style="--c:${c.color}"><div class="time">${s.t}</div><div class="item-text"><div class="item-meta"><span class="stay-ico">${catIcon(c)}</span><b>${esc(s.label || '숙소')}</b></div><h2>${esc(nameOf(p))}${VISITED.includes(p.id) ? '<span class="done-tag">다녀옴</span>' : ''}</h2>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}</div></li>`;
+      const c = catOf(p.cat); k++;
+      const on = state.focusK === k ? ' active' : '';
+      if (p.id === 'hotel') return `<li class="item stay${on}" data-id="${p.id}" data-k="${k}" style="--c:${c.color}"><div class="time">${s.t}</div><div class="item-text"><div class="item-meta"><span class="stay-ico">${catIcon(c)}</span><b>${esc(s.label || '숙소')}</b></div><h2>${esc(nameOf(p))}${VISITED.includes(p.id) ? '<span class="done-tag">다녀옴</span>' : ''}</h2>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}</div></li>`;
       n++;
-      return `<li class="item ${(state.selected || state.focus) === p.id ? 'active' : ''}${VISITED.includes(p.id) ? ' done' : ''}" data-id="${p.id}" style="--c:${c.color}">
+      return `<li class="item${on}${VISITED.includes(p.id) ? ' done' : ''}" data-id="${p.id}" data-k="${k}" style="--c:${c.color}">
         <div class="time">${s.t}</div>
         <div class="item-text">
           <div class="item-meta"><em class="step">${n}</em><b>${c.name}</b>·<span>${esc(p.area)}</span></div>
@@ -201,7 +202,8 @@ $('#list').addEventListener('click', e => {
   const li = e.target.closest('.item[data-id]'); if (!li) return;
   const id = li.dataset.id;
   // 일차 목록: 처음 누르면 지도만 이동(목록 유지), 선택된 걸 다시 누르면 상세.
-  if (state.day != null && state.focus !== id) { focusPlace(id); return; }
+  const k = li.dataset.k != null ? +li.dataset.k : null;
+  if (state.day != null && (state.focus !== id || state.focusK !== k)) { focusPlace(id, k); return; }
   select(id);
 });
 
@@ -376,10 +378,10 @@ for (const p of PLACES) {
   el.addEventListener('click', e => { e.stopPropagation(); select(p.id); });
   markers.set(p.id, new maplibregl.Marker({ element: el, anchor: 'left', offset: [-14, 0] }).setLngLat([p.lng, p.lat]).addTo(map));
 }
-function focusPlace(id){
+function focusPlace(id, k = null){
   const p = byId(id); if (!p) return;
-  state.focus = id;
-  document.querySelectorAll('#list .item').forEach(el => el.classList.toggle('active', el.dataset.id === id));
+  state.focus = id; state.focusK = k;
+  document.querySelectorAll('#list .item').forEach(el => el.classList.toggle('active', k != null ? el.dataset.k == k : el.dataset.id === id));
   highlightMarkers();
   const b = legBounds(activeLeg());
   if (b) map.fitBounds(b, { padding: padding(), maxZoom: 16, duration: 900 });
@@ -406,7 +408,7 @@ function showMarkers(items){
 }
 // 도로 경로: 구간마다 OSRM으로 받아 브라우저에 저장. 실패한 구간은 직선.
 // 구간마다 색을 바꾸고(순서대로 연한→진한) 진행 방향 화살표를 그린다.
-let routeSeq = 0, routeLegs = [], legEnds = [];
+let routeSeq = 0, routeLegs = [], legEnds = [], legOfStop = [];
 const LEG_COLORS = ['#4fc3f7','#29b6f6','#1e88e5','#3949ab','#5e35b1','#8e24aa','#d81b60','#e53935','#f4511e','#fb8c00','#7cb342','#00897b'];
 function setRoute(legs){
   routeLegs = legs;
@@ -432,7 +434,8 @@ function drawRoute(stops){
   if (!map.getSource('route')) { pendingRoute = stops; return; }
   const seq = ++routeSeq;
   const pairs = [];
-  for (let i = 1; i < stops.length; i++) if (stops[i].id !== stops[i-1].id) pairs.push([stops[i-1], stops[i]]);
+  legOfStop = stops.map(() => -1);
+  for (let i = 1; i < stops.length; i++) if (stops[i].id !== stops[i-1].id) { pairs.push([stops[i-1], stops[i]]); legOfStop[i] = pairs.length - 1; }
   legEnds = pairs.map(p => p[1].id);
   setRoute(pairs.map(([a, b]) => [[a.lng, a.lat], [b.lng, b.lat]]));
   if (!pairs.length) return;
@@ -442,6 +445,7 @@ function drawRoute(stops){
 }
 // 장소를 누르면 그 장소로 들어오는 구간(이전 장소 → 이 장소)만 진하게.
 function activeLeg(){
+  if (state.day != null && state.focusK != null) return legOfStop[state.focusK] ?? -1;
   const id = state.selected || state.focus;
   return id && id !== 'hotel' ? legEnds.indexOf(id) : -1;
 }
@@ -508,7 +512,7 @@ $('#clearQ').onclick = () => { $('#q').value = ''; $('#clearQ').hidden = true; s
 
 /* ───────────── Update ───────────── */
 function update(fit = false){
-  state.focus = null;
+  state.focus = null; state.focusK = null;
   const items = filtered();
   renderChips();
   if (state.selected) { $('#detailView').hidden = true; $('#listView').hidden = false; state.selected = null; if (history.state?.place) history.replaceState(null, '', location.pathname); highlightMarkers(); }
