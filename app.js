@@ -281,7 +281,7 @@ function select(id, { push = true, fly = true } = {}){
   if (push) history.pushState({ place: id }, '', '#' + id);
   if (isMobile()) setSnap('peek');
   highlightMarkers();
-  if (fly && p.lat) flyToPlace(p);
+  if (fly && p.lat) { const b = legBounds(activeLeg()); if (b) map.fitBounds(b, { padding: padding(), maxZoom: 16, duration: 900 }); else flyToPlace(p); }
 }
 function deselect(){
   state.selected = null;
@@ -381,13 +381,16 @@ function focusPlace(id){
   state.focus = id;
   document.querySelectorAll('#list .item').forEach(el => el.classList.toggle('active', el.dataset.id === id));
   highlightMarkers();
-  if (p.lat) flyToPlace(p);
+  const b = legBounds(activeLeg());
+  if (b) map.fitBounds(b, { padding: padding(), maxZoom: 16, duration: 900 });
+  else if (p.lat) flyToPlace(p);
 }
 function highlightMarkers(){
   for (const [id, m] of markers) {
     const el = m.getElement();
     el.classList.toggle('active', id === (state.selected || state.focus));
   }
+  highlightLeg();
 }
 function showMarkers(items){
   const ids = new Set(items.map(p => p.id));
@@ -401,32 +404,66 @@ function showMarkers(items){
   }
   drawRoute(order ? items.filter(p => p.lat) : []);
 }
-// 도로 경로: OSRM으로 받아 브라우저에 저장. 실패하면 직선으로 그린다.
-let routeSeq = 0;
-function setRoute(coords){
+// 도로 경로: 구간마다 OSRM으로 받아 브라우저에 저장. 실패한 구간은 직선.
+// 구간마다 색을 바꾸고(순서대로 연한→진한) 진행 방향 화살표를 그린다.
+let routeSeq = 0, routeLegs = [], legEnds = [];
+const LEG_COLORS = ['#4fc3f7','#29b6f6','#1e88e5','#3949ab','#5e35b1','#8e24aa','#d81b60','#e53935','#f4511e','#fb8c00','#7cb342','#00897b'];
+function setRoute(legs){
+  routeLegs = legs;
   if (!map.getSource('route')) return;
-  map.getSource('route').setData(coords.length > 1 ? { type:'Feature', geometry:{ type:'LineString', coordinates: coords } } : { type:'FeatureCollection', features:[] });
+  map.getSource('route').setData({ type:'FeatureCollection', features: legs.map((c, i) => ({ type:'Feature', properties:{ color: LEG_COLORS[i % LEG_COLORS.length], n: i + 1 }, geometry:{ type:'LineString', coordinates: c } })) });
 }
-async function roadCoords(stops){
-  const pts = stops.map(p => [+p.lng.toFixed(5), +p.lat.toFixed(5)]).filter((c, i, arr) => !i || c.join() !== arr[i-1].join());
-  if (pts.length < 2) return null;
-  const key = 'route:' + pts.map(c => c.join(',')).join(';');
+async function legCoords(a, b){
+  const pts = [[+a.lng.toFixed(5), +a.lat.toFixed(5)], [+b.lng.toFixed(5), +b.lat.toFixed(5)]];
+  if (pts[0].join() === pts[1].join()) return null;
+  const key = 'leg:' + pts.map(c => c.join(',')).join(';');
   try { const hit = localStorage.getItem(key); if (hit) return JSON.parse(hit); } catch {}
   const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
     const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + pts.map(c => c.join(',')).join(';') + '?overview=full&geometries=geojson', { signal: ctrl.signal });
     const j = await r.json();
-    if (j.code !== 'Ok') return null;
+    if (j.code !== 'Ok') return pts;
     const coords = j.routes[0].geometry.coordinates;
     try { localStorage.setItem(key, JSON.stringify(coords)); } catch {}
     return coords;
-  } catch { return null; } finally { clearTimeout(timer); }
+  } catch { return pts; } finally { clearTimeout(timer); }
 }
 function drawRoute(stops){
   if (!map.getSource('route')) { pendingRoute = stops; return; }
   const seq = ++routeSeq;
-  setRoute(stops.length > 1 ? stops.map(p => [p.lng, p.lat]) : []);
-  if (stops.length > 1) roadCoords(stops).then(c => { if (c && seq === routeSeq) setRoute(c); });
+  const pairs = [];
+  for (let i = 1; i < stops.length; i++) if (stops[i].id !== stops[i-1].id) pairs.push([stops[i-1], stops[i]]);
+  legEnds = pairs.map(p => p[1].id);
+  setRoute(pairs.map(([a, b]) => [[a.lng, a.lat], [b.lng, b.lat]]));
+  if (!pairs.length) return;
+  Promise.all(pairs.map(([a, b]) => legCoords(a, b))).then(legs => {
+    if (seq === routeSeq) { setRoute(legs.map((c, i) => c || [[pairs[i][0].lng, pairs[i][0].lat], [pairs[i][1].lng, pairs[i][1].lat]])); highlightLeg(); }
+  });
+}
+// 장소를 누르면 그 장소로 들어오는 구간(이전 장소 → 이 장소)만 진하게.
+function activeLeg(){
+  const id = state.selected || state.focus;
+  return id && id !== 'hotel' ? legEnds.indexOf(id) : -1;
+}
+function highlightLeg(){
+  if (!map.getLayer || !map.getLayer('route')) return;
+  const k = activeLeg();
+  const op = (on, off) => k < 0 ? on : ['case', ['==', ['get', 'n'], k + 1], on, off];
+  map.setPaintProperty('route', 'line-opacity', op(.9, .18));
+  map.setPaintProperty('route-casing', 'line-opacity', op(.9, .25));
+  map.setPaintProperty('route', 'line-width', k < 0 ? 5 : ['case', ['==', ['get', 'n'], k + 1], 7, 4]);
+  map.setPaintProperty('route-arrows', 'icon-opacity', op(1, 0));
+}
+function legBounds(k){
+  const c = routeLegs[k]; if (!c || c.length < 2) return null;
+  const b = new maplibregl.LngLatBounds(c[0], c[0]); c.forEach(x => b.extend(x)); return b;
+}
+function arrowImage(){
+  const s = 32, c = document.createElement('canvas'); c.width = c.height = s;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(9, 7); g.lineTo(25, 16); g.lineTo(9, 25); g.lineTo(13, 16); g.closePath(); g.fill(); g.stroke();
+  return g.getImageData(0, 0, s, s);
 }
 let pendingRoute = [];
 const updateZoomClass = () => $('#map').classList.toggle('map-far', map.getZoom() < 13.3);
@@ -446,8 +483,13 @@ map.on('load', () => {
   collapseAttribution();
   localizeLabels();
   map.addSource('route', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+  map.addLayer({ id:'route-casing', type:'line', source:'route', layout:{ 'line-cap':'round', 'line-join':'round' },
+    paint:{ 'line-color':'#fff', 'line-width':8, 'line-opacity':.9 } });
   map.addLayer({ id:'route', type:'line', source:'route', layout:{ 'line-cap':'round', 'line-join':'round' },
-    paint:{ 'line-color':'#2f6fd6', 'line-width':4, 'line-opacity':.8 } });
+    paint:{ 'line-color':['get','color'], 'line-width':5, 'line-opacity':.9 } });
+  map.addImage('route-arrow', arrowImage(), { pixelRatio: 2 });
+  map.addLayer({ id:'route-arrows', type:'symbol', source:'route',
+    layout:{ 'symbol-placement':'line', 'symbol-spacing':90, 'icon-image':'route-arrow', 'icon-size':1.7, 'icon-allow-overlap':true, 'icon-ignore-placement':true, 'icon-rotation-alignment':'map' } });
   drawRoute(pendingRoute);
   if (map.getLayer('building-3d')) map.setLayoutProperty('building-3d', 'visibility', 'none');
 });
