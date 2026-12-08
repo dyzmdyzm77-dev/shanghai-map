@@ -42,8 +42,9 @@ const PLACES = [
 {id:'citysuper',name:'시티 슈퍼마켓 르웨광점',en:'City Supermarket · Sun Moon Light',cn:'城市超市（日月光广场店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2084,lng:121.4642,approx:true,desc:'수입 식품 위주 마트',note:'허마와 같은 건물 B1. 자료가 오래돼 영업 여부 확인 필요.',source:'https://m.tuniu.com/shopping/3226509/',verify:'https://m.tuniu.com/shopping/3226509/',precision:'쇼핑몰 대략 위치'},
 {id:'pvg',name:'푸둥국제공항',en:'Shanghai Pudong International Airport',cn:'上海浦东国际机场',cat:'other',area:'푸둥공항',address:'浦东新区启航路900号',lat:31.1443,lng:121.8083,approx:true,desc:'도착·출국 공항',note:'숙소에서 택시 50–60분. 귀국편 12/10 02:15 출발.',source:'https://www.shanghaiairport.com/',verify:'https://www.shanghaiairport.com/',precision:'공항 대략 위치'},
 {id:'xintiandi',name:'신톈디',en:'Xintiandi',cn:'新天地',cat:'building',area:'신톈디',address:'黄浦区太仓路181弄',lat:31.2219,lng:121.4704,approx:true,desc:'스쿠먼 건물을 고친 저녁 산책 거리',note:'스쿠먼 골목을 식당·카페·상점으로 바꾼 거리입니다. 숙소(상하이 시티호텔)에서 택시로 5분 안팎입니다.',source:'https://www.xintiandi.com/',verify:'https://www.xintiandi.com/',precision:'거리 중심 대략 위치'},
-{id:'qz_nj',name:'칭즈(青稚) 난징동루점',en:'QINGZHI Hand Cream · East Nanjing Rd',cn:'青稚护手霜（南京东路店）',cat:'shop',area:'와이탄·홍커우',address:'黄浦区南京东路66号',lat:31.2409,lng:121.4838,approx:true,desc:'생일·꽃 향 핸드크림, 무료 각인',note:'지하철 2·10호선 난징동루역 7번 출구 도보 7분. 록번드에서 걸어서 10분. 1개 10–100위안, 포장 대기 잦음. 비슷한 짝퉁 가게 주의.',source:'https://hk.trip.com/moments/detail/shanghai-2-157506904/',verify:'http://m.dianping.com/shop/1698524709',precision:'주소 대략 위치'},
-{id:'qz_tzf',name:'칭즈(青稚) 톈쯔팡점',en:'QINGZHI Hand Cream · Tianzifang',cn:'青稚护手霜（田子坊三店）',cat:'shop',area:'자산로·헝푸',address:'黄浦区泰康路248弄44号',lat:31.2101,lng:121.4648,approx:true,desc:'생일·꽃 향 핸드크림, 무료 각인',note:'톈쯔팡 골목 안. 샤오핑팡디엔·신톈디에서 택시 5분.',source:'https://map.baidu.com/?newmap=1&s=inf&sharecallbackflag=poiDetailPage&uid=aca699edd9885e4d07fef503',verify:'https://map.baidu.com/?newmap=1&s=inf&sharecallbackflag=poiDetailPage&uid=aca699edd9885e4d07fef503',precision:'주소 대략 위치'},
+{id:'qz_nj',name:'칭즈(青稚) 와이탄점',en:'QINGZHI Hand Cream · The Bund',cn:'青稚护手霜（外滩店）',cat:'shop',area:'와이탄·홍커우',address:'黄浦区四川中路与沙市二路交叉口东北60米',lat:31.23834,lng:121.48838,gcj:true,desc:'생일·꽃 향 핸드크림, 무료 각인',note:'난징동루·와이탄 사이. 록번드에서 걸어서 10분. 1개 10–100위안. 비슷한 짝퉁 가게 주의.',source:'https://m.map.360.cn/m/search/detail/pid=652ae79ba66bafde',verify:'https://m.map.360.cn/m/search/detail/pid=652ae79ba66bafde',precision:'360지도 좌표'},
+{id:'qz_tzf',name:'칭즈(青稚) 톈쯔팡점',en:'QINGZHI Hand Cream · Tianzifang',cn:'青稚护手霜（田子坊）',cat:'shop',area:'자산로·헝푸',address:'黄浦区泰康路248弄15号',lat:31.208054,lng:121.468629,gcj:true,desc:'생일·꽃 향 핸드크림, 무료 각인',note:'톈쯔팡 골목 안. 샤오핑팡디엔에서 택시 5분.',source:'https://m.map.360.cn/m/search/detail/pid=aae222eaddc8756d',verify:'https://m.map.360.cn/m/search/detail/pid=aae222eaddc8756d',precision:'360지도 좌표'},
+{id:'qz_yy',name:'칭즈(青稚) 예원점',en:'QINGZHI Hand Cream · Yu Garden',cn:'青稚护手霜（豫园店）',cat:'shop',area:'예원·라오시먼',address:'黄浦区豫园老街43号',lat:31.225685,lng:121.492351,gcj:true,desc:'생일·꽃 향 핸드크림, 무료 각인',note:'예원 상점가 안. 예원 보고 나오는 길에.',source:'https://m.map.360.cn/m/search?k=%E4%B8%8A%E6%B5%B7%20%E9%9D%92%E7%A8%9A%E6%8A%A4%E6%89%8B%E9%9C%9C',verify:'https://m.map.360.cn/m/search?k=%E4%B8%8A%E6%B5%B7%20%E9%9D%92%E7%A8%9A%E6%8A%A4%E6%89%8B%E9%9C%9C',precision:'360지도 좌표'},
 ];
 // 다녀온 곳 (회색 처리)
 const VISITED = ['zhang','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees','spot','hedong','zamani','hong','columbia','maison','goryeo','g3','hema','citysuper'];
@@ -90,12 +91,13 @@ const TRIP = [
   {t:'09:45',id:'hotel',label:'체크아웃 · 짐 맡기기',tip:'체크아웃 마감 12:00. 짐 보관 무료, 저녁에 찾으러 온다고 말하기'},
   {t:'10:00',id:'prada',tip:'걸어서 15분. 10:00–11:00 예약 시간대'},
   {t:'11:15',id:'yuyuan',tip:'택시 15분. 마지막 입장 16:00'},
+  {t:'12:30',id:'qz_yy',tip:'예원 상점가 안, 걸어서. 핸드크림 기념품'},
   {t:'13:00',id:'dim',tip:'택시 15분. 바이위란 광장 2층 딤섬 점심'},
   {t:'14:30',id:'lao',tip:'걸어서 10–15분. 콘크리트 회랑'},
   {t:'15:30',id:'ram',tip:'택시 7분. 와이탄 북쪽 끝 미술관'},
-  {t:'16:45',id:'qz_nj',tip:'걸어서 10분. 핸드크림 기념품, 각인은 대기 있을 수 있음'},
+  {t:'16:45',id:'qz_nj',tip:'걸어서 10분. 예원점에서 못 샀으면 여기서'},
   {t:'17:45',id:'xiao',tip:'택시 20분. 홍소육 저녁'},
-  {t:'19:15',id:'qz_tzf',tip:'택시 5분. 톈쯔팡 골목 구경 겸'},
+  {t:'19:15',id:'qz_tzf',tip:'택시 5분. 톈쯔팡 골목 구경 겸 (앞에서 샀으면 건너뛰기)'},
   {t:'19:45',id:'xintiandi',tip:'택시 7분. 저녁 산책'},
   {t:'20:30',id:'hotel',label:'숙소에서 짐 찾기',tip:'택시 5분. 바로 공항으로'},
   {t:'20:45',label:'공항 이동',tip:'택시 50–60분'},
