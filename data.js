@@ -42,9 +42,11 @@ const PLACES = [
 {id:'citysuper',name:'시티 슈퍼마켓 르웨광점',en:'City Supermarket · Sun Moon Light',cn:'城市超市（日月光广场店）',cat:'other',area:'자산로·헝푸',address:'黄浦区徐家汇路618号 日月光中心B1',lat:31.2066,lng:121.4688,approx:true,desc:'수입 식품 위주 마트',note:'허마와 같은 건물 B1. 자료가 오래돼 영업 여부 확인 필요.',source:'https://m.tuniu.com/shopping/3226509/',verify:'https://m.tuniu.com/shopping/3226509/',precision:'쇼핑몰 대략 위치'},
 {id:'pvg',name:'푸둥국제공항',en:'Shanghai Pudong International Airport',cn:'上海浦东国际机场',cat:'other',area:'푸둥공항',address:'浦东新区启航路900号',lat:31.1443,lng:121.8083,approx:true,desc:'도착·출국 공항',note:'숙소에서 택시 50–60분. 귀국편 12/10 02:15 출발.',source:'https://www.shanghaiairport.com/',verify:'https://www.shanghaiairport.com/',precision:'공항 대략 위치'},
 {id:'xintiandi',name:'신톈디',en:'Xintiandi',cn:'新天地',cat:'building',area:'신톈디',address:'黄浦区太仓路181弄',lat:31.2195,lng:121.4740,approx:true,desc:'스쿠먼 건물을 고친 저녁 산책 거리',note:'스쿠먼 골목을 식당·카페·상점으로 바꾼 거리입니다. 숙소(상하이 시티호텔)에서 택시로 5분 안팎입니다.',source:'https://www.xintiandi.com/',verify:'https://www.xintiandi.com/',precision:'거리 중심 대략 위치'},
+{id:'qz_nj',name:'칭즈(青稚) 난징동루점',en:'QINGZHI Hand Cream · East Nanjing Rd',cn:'青稚护手霜（南京东路店）',cat:'shop',area:'와이탄·홍커우',address:'黄浦区南京东路66号',lat:31.2405,lng:121.4878,approx:true,desc:'생일·꽃 향 핸드크림, 무료 각인',note:'지하철 2·10호선 난징동루역 7번 출구 도보 7분. 록번드에서 걸어서 10분. 1개 10–100위안, 포장 대기 잦음. 비슷한 짝퉁 가게 주의.',source:'https://hk.trip.com/moments/detail/shanghai-2-157506904/',verify:'http://m.dianping.com/shop/1698524709',precision:'주소 대략 위치'},
+{id:'qz_tzf',name:'칭즈(青稚) 톈쯔팡점',en:'QINGZHI Hand Cream · Tianzifang',cn:'青稚护手霜（田子坊三店）',cat:'shop',area:'자산로·헝푸',address:'黄浦区泰康路248弄44号',lat:31.2088,lng:121.4682,approx:true,desc:'생일·꽃 향 핸드크림, 무료 각인',note:'톈쯔팡 골목 안. 샤오핑팡디엔·신톈디에서 택시 5분.',source:'https://map.baidu.com/?newmap=1&s=inf&sharecallbackflag=poiDetailPage&uid=aca699edd9885e4d07fef503',verify:'https://map.baidu.com/?newmap=1&s=inf&sharecallbackflag=poiDetailPage&uid=aca699edd9885e4d07fef503',precision:'주소 대략 위치'},
 ];
 // 다녀온 곳 (회색 처리)
-const VISITED = ['zhang','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees'];
+const VISITED = ['zhang','hen','library','mao','septieme','harmay','habiter','lolo','deep','sichuan','louis','trees','spot','hedong','zamani','hong','columbia','maison','goryeo','g3','hema','citysuper'];
 // 시간대별 일정. id가 있으면 지도 장소, label만 있으면 이동·자유 일정.
 const TRIP = [
 {date:'12/6',dow:'일',title:'도착 · 징안·와이탄',memo:'09:05 출발 → 10:05 푸둥공항(PVG). 새벽 비행이라 오후에 2시간 쉬어요. 숙소 상하이 시티호텔(上海城市酒店, 黄浦区 陕西南路5-7号 · 체크인 14:00 / 체크아웃 12:00).',stops:[
